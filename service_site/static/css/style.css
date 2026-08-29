@@ -1,44 +1,35 @@
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap");
-
-/* =========================================================
-   NEXORA WEB — GLOBAL CSS
-   Part 1/5
-========================================================= */
-
 :root {
     --primary: #dc3545;
     --primary-dark: #991b1b;
-
-    --secondary: #171717;
 
     --background: #0a0a0a;
     --surface: #151515;
     --surface-2: #1f1f1f;
 
-    --white: #ffffff;
     --text: #d8d8d8;
     --text-light: #a7a7a7;
+    --white: #ffffff;
 
     --success: #10b981;
     --warning: #f59e0b;
     --danger: #ef4444;
 
-    --border: rgba(255, 255, 255, 0.08);
+    --border: rgba(255,255,255,.08);
 
     --radius-sm: 10px;
     --radius: 18px;
-    --radius-lg: 28px;
+    --radius-lg: 26px;
 
-    --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.15);
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-    --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.45);
+    --shadow-sm: 0 4px 15px rgba(0,0,0,.15);
+    --shadow: 0 10px 30px rgba(0,0,0,.28);
+    --shadow-lg: 0 25px 60px rgba(0,0,0,.45);
 
-    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: .3s cubic-bezier(.4,0,.2,1);
 }
 
-/* =========================================================
+/* ==========================================
    RESET
-========================================================= */
+========================================== */
 
 * {
     margin: 0;
@@ -78,13 +69,13 @@ ul {
 }
 
 section {
-    padding: 90px 0;
     position: relative;
+    padding: 90px 0;
 }
 
-/* =========================================================
-   BOOTSTRAP OVERRIDES
-========================================================= */
+/* ==========================================
+   COLORS / UTILITIES
+========================================== */
 
 .text-primary {
     color: var(--primary) !important;
@@ -107,44 +98,41 @@ section {
     color: #fff;
 }
 
-.shadow {
-    box-shadow: var(--shadow) !important;
+.bg-gradient-red {
+    background: linear-gradient(
+        135deg,
+        #dc3545,
+        #991b1b
+    );
 }
 
-.card {
-    background: #171717;
-    border: none;
+.border-soft {
+    border: 1px solid var(--border);
+}
+
+.shadow-soft {
+    box-shadow: var(--shadow);
+}
+
+.rounded-xl {
     border-radius: 24px;
-    color: #fff;
 }
-
-/* =========================================================
-   GLASS
-========================================================= */
 
 .glass {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255,255,255,.05);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
-    border: 1px solid rgba(255, 255, 255, 0.08);
-
+    border: 1px solid rgba(255,255,255,.08);
     border-radius: 22px;
-
-    transition: var(--transition);
 }
 
-.glass:hover {
-    border-color: rgba(220, 53, 69, 0.25);
-    transform: translateY(-4px);
-}
-
-/* =========================================================
+/* ==========================================
    SCROLLBAR
-========================================================= */
+========================================== */
 
 ::-webkit-scrollbar {
-    width: 10px;
+    width: 9px;
 }
 
 ::-webkit-scrollbar-track {
@@ -160,38 +148,44 @@ section {
     background: #ff3d3d;
 }
 
-/* =========================================================
-   NAVBAR
-========================================================= */
+/* ==========================================
+   NAVBAR — DESKTOP
+========================================== */
 
 .navbar {
-    background: rgba(10, 10, 10, 0.88) !important;
+    background: rgba(10,10,10,.88) !important;
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255,255,255,.07);
 
     padding: 9px 0;
     min-height: 66px;
 
     transition:
-        padding 0.25s ease,
-        background 0.25s ease;
+        padding .25s ease,
+        background .25s ease;
 }
 
 .navbar.scrolled {
     padding: 6px 0;
 }
 
+/* Brand */
+
 .navbar-brand {
     display: flex;
     align-items: center;
 
     gap: 9px;
+
     min-width: 0;
 
     color: #fff !important;
+
+    padding: 0;
+    margin: 0;
 }
 
 .navbar-logo {
@@ -199,7 +193,6 @@ section {
     height: 38px;
 
     object-fit: contain;
-
     flex-shrink: 0;
 }
 
@@ -220,24 +213,30 @@ section {
 }
 
 .navbar-brand-subtitle {
-    font-size: 0.62rem;
+    font-size: .62rem;
 
     line-height: 1.2;
 
-    opacity: 0.6;
+    opacity: .6;
 
     white-space: nowrap;
 }
+
+/* ==========================================
+   THEME TOGGLE
+========================================== */
 
 .theme-toggle {
     width: 38px;
     height: 38px;
 
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255,255,255,.09);
 
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255,255,255,.05);
 
     color: #fff;
 
@@ -248,16 +247,23 @@ section {
 
     cursor: pointer;
 
-    transition: 0.25s ease;
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        border-color .25s ease;
 }
 
 .theme-toggle:hover {
-    transform: translateY(-1px);
+    transform: scale(1.06);
 
-    background: rgba(220, 53, 69, 0.15);
+    background: rgba(220,53,69,.15);
 
-    border-color: rgba(220, 53, 69, 0.4);
+    border-color: rgba(220,53,69,.4);
 }
+
+/* ==========================================
+   NAVBAR TOGGLER
+========================================== */
 
 .navbar-toggler {
     width: 40px;
@@ -267,27 +273,85 @@ section {
 
     border: 0;
 
-    color: #fff;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
 }
 
-.navbar-toggler:focus {
-    box-shadow: none;
+/* ==========================================
+   NAV LINKS
+========================================== */
+
+.navbar .nav-link {
+    color: rgba(255,255,255,.78) !important;
+
+    font-size: .92rem;
+    font-weight: 500;
+
+    padding: 8px 12px !important;
+
+    border-radius: 10px;
+
+    transition:
+        color .25s ease,
+        background .25s ease;
 }
 
-/* =========================================================
+.navbar .nav-link:hover {
+    color: #fff !important;
+
+    background: rgba(220,53,69,.10);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn {
+    transition: var(--transition);
+}
+
+.btn-danger {
+    background: linear-gradient(
+        135deg,
+        #dc3545,
+        #991b1b
+    );
+
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(
+        135deg,
+        #ef4444,
+        #b91c1c
+    );
+
+    transform: translateY(-2px);
+}
+
+.btn-outline-light {
+    border-radius: 16px;
+}
+
+.btn-outline-light:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
    HERO
-========================================================= */
+========================================== */
 
 .hero {
     min-height: 100vh;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     position: relative;
-
     overflow: hidden;
 
     background:
@@ -303,7 +367,6 @@ section {
     content: "";
 
     position: absolute;
-
     inset: 0;
 
     background:
@@ -311,7 +374,7 @@ section {
         center center / 420px
         no-repeat;
 
-    opacity: 0.05;
+    opacity: .05;
 
     animation: floatLogo 10s ease-in-out infinite;
 }
@@ -329,7 +392,7 @@ section {
     background:
         radial-gradient(
             circle,
-            #dc354530 0%,
+            rgba(220,53,69,.19) 0%,
             transparent 70%
         );
 
@@ -337,11 +400,10 @@ section {
     right: -250px;
 
     filter: blur(40px);
-
-    pointer-events: none;
 }
 
 @keyframes floatLogo {
+
     0% {
         transform: translateY(0);
     }
@@ -353,6 +415,7 @@ section {
     100% {
         transform: translateY(0);
     }
+
 }
 
 .hero .container {
@@ -390,55 +453,14 @@ section {
     font-weight: 700;
 
     border-radius: 18px;
-
-    transition: 0.35s;
 }
 
 .hero .btn:hover {
     transform: translateY(-5px);
 
     box-shadow:
-        0 20px 35px
-        rgba(220, 53, 69, 0.35);
+        0 20px 35px rgba(220,53,69,.35);
 }
-
-/* =========================================================
-   BUTTONS
-========================================================= */
-
-.btn-danger {
-    background:
-        linear-gradient(
-            135deg,
-            #dc3545,
-            #991b1b
-        );
-
-    border: none;
-}
-
-.btn-danger:hover {
-    background:
-        linear-gradient(
-            135deg,
-            #ef4444,
-            #b91c1c
-        );
-}
-
-.btn-outline-light {
-    border-radius: 16px;
-
-    padding: 16px 36px;
-}
-
-.btn-outline-light:hover {
-    transform: translateY(-4px);
-}
-
-/* =========================================================
-   HERO SCROLL
-========================================================= */
 
 .hero-scroll {
     position: absolute;
@@ -459,758 +481,251 @@ section {
 }
 
 @keyframes bounce {
-    0%,
-    100% {
+
+    0%, 100% {
         transform: translate(-50%, 0);
     }
 
     50% {
         transform: translate(-50%, 12px);
     }
+
 }
 
-/* =========================================================
-   NEXORA WEB — CARDS
-   Part 2/5
-========================================================= */
 
-/* =========================================================
-   SERVICE CARDS
-========================================================= */
+/* ==========================================
+   SERVICES
+========================================== */
+
+#services {
+    background: var(--background);
+}
+
+#services .text-center {
+    position: relative;
+}
+
+#services h2 {
+    color: #fff;
+}
+
+#services .row {
+    align-items: stretch;
+}
+
+
+/* Service Card */
 
 .service-card {
-    background: #161616;
-
-    border: none;
-
-    border-radius: 24px;
-
-    overflow: hidden;
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
-
-    box-shadow: var(--shadow-sm);
-
-    height: 100%;
-}
-
-.service-card:hover {
-    transform: translateY(-12px);
-
-    box-shadow: var(--shadow-lg);
-}
-
-.service-card i {
-    font-size: 60px;
-
-    margin-bottom: 25px;
-
-    color: var(--primary);
-}
-
-.service-card h4,
-.service-card h5 {
-    font-weight: 800;
-
-    color: #fff;
-
-    margin-bottom: 15px;
-}
-
-.service-card p {
-    color: #bdbdbd;
-}
-
-/* =========================================================
-   PORTFOLIO
-========================================================= */
-
-.portfolio-card {
-    background: #161616;
-
-    border: none;
-
-    border-radius: 18px;
-
-    overflow: hidden;
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
-
-    box-shadow: var(--shadow-sm);
+    position: relative;
 
     height: 100%;
 
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.portfolio-card:hover {
-    transform: translateY(-10px);
-
-    box-shadow: var(--shadow-lg);
-
-    border-color:
-        rgba(220, 53, 69, 0.35);
-}
-
-/* Portfolio image */
-
-.portfolio-card img {
-    width: 100%;
-
-    height: 180px;
-
-    object-fit: cover;
-
-    transition:
-        transform 0.5s ease;
-}
-
-.portfolio-card:hover img {
-    transform: scale(1.06);
-}
-
-/* Portfolio body */
-
-.portfolio-card .card-body {
-    background: #181818;
-
-    padding: 14px;
-}
-
-.portfolio-card h4 {
-    color: #fff;
-
-    font-weight: 700;
-
-    font-size: 16px;
-
-    line-height: 1.4;
-
-    margin-bottom: 8px;
-}
-
-.portfolio-card p {
-    color: #aaa;
-
-    font-size: 13px;
-
-    line-height: 1.7;
-
-    margin-bottom: 8px;
-}
-
-/* Portfolio badge */
-
-.portfolio-card .badge {
-    font-size: 11px;
-
-    padding: 5px 8px;
-
-    border-radius: 8px;
-}
-
-/* Portfolio button */
-
-.portfolio-card .btn {
-    font-size: 12px;
-
-    padding: 8px 10px;
-
-    border-radius: 10px;
-
-    transition: 0.3s ease;
-}
-
-.portfolio-card .btn:hover {
-    transform: translateY(-2px);
-}
-
-/* =========================================================
-   PORTFOLIO MOBILE — 3 COLUMNS
-========================================================= */
-
-@media (max-width: 768px) {
-
-    #portfolio .row {
-        --bs-gutter-x: 8px;
-        --bs-gutter-y: 10px;
-
-        margin-left: -4px;
-        margin-right: -4px;
-    }
-
-    #portfolio .row > [class*="col-"] {
-        width: 33.333333%;
-
-        flex: 0 0 33.333333%;
-
-        padding-left: 4px;
-        padding-right: 4px;
-    }
-
-    .portfolio-card {
-        border-radius: 12px;
-
-        box-shadow:
-            0 5px 18px
-            rgba(0, 0, 0, 0.25);
-    }
-
-    .portfolio-card img {
-        height: 95px;
-
-        object-fit: cover;
-    }
-
-    .portfolio-card .card-body {
-        padding: 8px !important;
-    }
-
-    .portfolio-card h4 {
-        font-size: 11px;
-
-        line-height: 1.4;
-
-        margin-bottom: 4px;
-
-        display: -webkit-box;
-
-        -webkit-line-clamp: 1;
-
-        -webkit-box-orient: vertical;
-
-        overflow: hidden;
-    }
-
-    .portfolio-card p {
-        font-size: 9px;
-
-        line-height: 1.45;
-
-        margin-bottom: 5px;
-
-        display: -webkit-box;
-
-        -webkit-line-clamp: 2;
-
-        -webkit-box-orient: vertical;
-
-        overflow: hidden;
-    }
-
-    .portfolio-card .badge {
-        font-size: 7px !important;
-
-        padding: 3px 5px !important;
-
-        border-radius: 5px;
-
-        max-width: 100%;
-
-        overflow: hidden;
-
-        text-overflow: ellipsis;
-
-        white-space: nowrap;
-    }
-
-    .portfolio-card .btn {
-        width: 100%;
-
-        font-size: 8px;
-
-        padding: 5px 3px;
-
-        border-radius: 7px;
-
-        white-space: nowrap;
-    }
-}
-
-/* =========================================================
-   VERY SMALL PHONES
-========================================================= */
-
-@media (max-width: 400px) {
-
-    #portfolio .row {
-        --bs-gutter-x: 6px;
-
-        margin-left: -3px;
-        margin-right: -3px;
-    }
-
-    #portfolio .row > [class*="col-"] {
-        padding-left: 3px;
-        padding-right: 3px;
-    }
-
-    .portfolio-card img {
-        height: 82px;
-    }
-
-    .portfolio-card .card-body {
-        padding: 7px !important;
-    }
-
-    .portfolio-card h4 {
-        font-size: 10px;
-    }
-
-    .portfolio-card p {
-        font-size: 8px;
-    }
-
-    .portfolio-card .btn {
-        font-size: 7px;
-
-        padding: 4px 2px;
-    }
-}
-
-/* =========================================================
-   NEXORA WEB — FORMS
-   Part 3/5
-========================================================= */
-
-/* =========================================================
-   FORM CONTROLS
-========================================================= */
-
-.form-control,
-.form-select {
-    background: #101010;
-
-    border: 1px solid
-        rgba(255, 255, 255, 0.08);
-
-    color: #fff;
-
-    border-radius: 16px;
-
-    padding: 15px 18px;
-
-    font-size: 15px;
-
-    transition: var(--transition);
-
-    box-shadow: none;
-}
-
-.form-control::placeholder {
-    color: #888;
-}
-
-.form-control:focus,
-.form-select:focus {
-    background: #151515;
-
-    color: #fff;
-
-    border-color: #dc3545;
-
-    box-shadow:
-        0 0 0 4px
-        rgba(220, 53, 69, 0.18);
-}
-
-.form-select option {
-    background: #151515;
-
-    color: #fff;
-}
-
-textarea.form-control {
-    min-height: 170px;
-
-    resize: vertical;
-}
-
-/* =========================================================
-   ORDER FORM
-========================================================= */
-
-.order-form {
-    width: 100%;
-}
-
-.order-form .form-label {
-    color: #fff;
-
-    margin-bottom: 8px;
-}
-
-/* =========================================================
-   FILE DROP AREA
-========================================================= */
-
-#drop-area {
-    background: #121212;
-
-    border:
-        2px dashed
-        rgba(220, 53, 69, 0.55);
+    background:
+        linear-gradient(
+            145deg,
+            #181818,
+            #111
+        );
+
+    border: 1px solid rgba(255,255,255,.06) !important;
 
     border-radius: 22px;
 
-    padding: 45px;
+    overflow: hidden;
 
-    text-align: center;
+    box-shadow: var(--shadow-sm);
 
-    cursor: pointer;
-
-    transition: 0.35s ease;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
 }
 
-#drop-area:hover {
-    border-color: #dc3545;
+.service-card::before {
+    content: "";
 
-    background: #181818;
+    position: absolute;
 
-    transform: translateY(-3px);
-}
+    top: 0;
+    left: 0;
+    right: 0;
 
-#drop-area.dragover {
+    height: 2px;
+
     background:
-        rgba(220, 53, 69, 0.08);
+        linear-gradient(
+            90deg,
+            transparent,
+            #dc3545,
+            transparent
+        );
 
-    border-color: #dc3545;
+    opacity: 0;
 
-    transform: scale(1.01);
+    transition: opacity .3s ease;
 }
 
-.upload-icon {
-    font-size: 60px;
+.service-card:hover {
+    transform: translateY(-10px);
+
+    border-color:
+        rgba(220,53,69,.25) !important;
+
+    box-shadow: var(--shadow-lg);
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+
+/* Service body */
+
+.service-card .card-body {
+    padding: 32px 26px;
+}
+
+
+/* Service icon */
+
+.service-card i {
+    width: 72px;
+    height: 72px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px !important;
 
     color: #dc3545;
 
-    margin-bottom: 20px;
+    background:
+        rgba(220,53,69,.08);
+
+    border:
+        1px solid rgba(220,53,69,.15);
+
+    border-radius: 20px;
+
+    margin-bottom: 22px !important;
+
+    transition: .3s ease;
 }
 
-#drop-area p {
-    color: #aaa;
+.service-card:hover i {
+    transform: scale(1.08);
+
+    background:
+        rgba(220,53,69,.14);
 }
 
-#drop-area input[type="file"] {
-    display: none;
+
+/* Service title */
+
+.service-card h4 {
+    color: #fff;
+
+    font-size: 1.15rem;
+
+    font-weight: 800;
+
+    margin-bottom: 12px;
 }
 
-#file-name {
-    margin-top: 12px;
+
+/* Service description */
+
+.service-card p {
+    color: #a9a9a9;
+
+    font-size: .9rem;
+
+    line-height: 1.8;
+
+    margin-bottom: 0;
+}
+
+
+/* Price */
+
+.service-card .badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(16,185,129,.10) !important;
+
+    border:
+        1px solid rgba(16,185,129,.18);
+
+    color: #6ee7b7 !important;
+
+    border-radius: 10px;
+
+    font-size: .78rem !important;
 
     font-weight: 700;
 
-    color: #fff !important;
-
-    word-break: break-word;
+    padding: 8px 12px !important;
 }
 
-/* =========================================================
-   INVALID FEEDBACK
-========================================================= */
 
-.invalid-feedback {
-    color: #ff8b8b;
+/* Details button */
 
-    font-size: 13px;
+.service-card .btn-outline-danger {
+    border-radius: 12px;
 
-    margin-top: 6px;
-}
+    padding: 9px 18px;
 
-/* =========================================================
-   ALERTS
-========================================================= */
-
-.alert {
-    border: none;
-
-    border-radius: 16px;
-
-    padding: 18px;
+    font-size: .82rem;
 
     font-weight: 600;
 
-    box-shadow: var(--shadow);
+    transition: .3s ease;
 }
 
-.alert-success {
-    background: #0d3a28;
-
-    color: #d6ffe9;
-}
-
-.alert-danger {
-    background: #4a1010;
-
-    color: #ffdede;
-}
-
-.alert-warning {
-    background: #4a3608;
-
-    color: #fff3d3;
-}
-
-.alert-secondary {
-    background: #202020;
-
-    color: #ddd;
-}
-
-/* =========================================================
-   ORDER CARD
-========================================================= */
-
-#order .card {
-    background: #171717;
-
-    border-radius: 24px;
-
-    overflow: hidden;
-}
-
-#order .card-body {
-    background: #171717;
-}
-
-/* =========================================================
-   CONTACT CARD
-========================================================= */
-
-#contact .card {
-    background: #171717;
-
-    border-radius: 24px;
-
-    overflow: hidden;
-}
-
-#contact .card-body {
-    background: #171717;
-}
-
-/* =========================================================
-   FORM BUTTON
-========================================================= */
-
-.order-form .btn-danger,
-#contact .btn-danger {
-    border-radius: 16px;
-
-    font-weight: 800;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.order-form .btn-danger:hover,
-#contact .btn-danger:hover {
-    transform: translateY(-3px);
+.service-card .btn-outline-danger:hover {
+    transform: translateY(-2px);
 
     box-shadow:
-        0 15px 30px
-        rgba(220, 53, 69, 0.25);
+        0 8px 20px rgba(220,53,69,.18);
 }
 
-/* =========================================================
-   MOBILE FORMS
-========================================================= */
 
-@media (max-width: 768px) {
+/* ==========================================
+   GENERAL CARD
+========================================== */
 
-    .form-control,
-    .form-select {
-        padding: 13px 14px;
+.card {
+    background: #171717;
 
-        font-size: 14px;
+    border: none;
 
-        border-radius: 13px;
-    }
+    border-radius: 24px;
 
-    textarea.form-control {
-        min-height: 140px;
-    }
-
-    #drop-area {
-        padding: 30px 15px;
-
-        border-radius: 17px;
-    }
-
-    .upload-icon {
-        font-size: 48px;
-
-        margin-bottom: 12px;
-    }
-
-    #drop-area p {
-        font-size: 13px;
-    }
-
-    #order .card,
-    #contact .card {
-        border-radius: 18px;
-    }
-
-    #order .card-body,
-    #contact .card-body {
-        padding: 20px !important;
-    }
-}
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 576px) {
-
-    .form-control,
-    .form-select {
-        padding: 12px;
-
-        font-size: 13px;
-    }
-
-    textarea.form-control {
-        min-height: 125px;
-    }
-
-    #drop-area {
-        padding: 25px 12px;
-    }
-
-    .upload-icon {
-        font-size: 42px;
-    }
-
-    .alert {
-        padding: 14px;
-
-        font-size: 13px;
-    }
-}
-
-/* =========================================================
-   NEXORA WEB — FOOTER / UTILITIES
-   Part 4/5
-========================================================= */
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.footer {
-    background: #090909;
-
-    border-top:
-        1px solid
-        rgba(255, 255, 255, 0.08);
-}
-
-.footer h4,
-.footer h5 {
     color: #fff;
-
-    font-weight: 800;
-
-    margin-bottom: 18px;
 }
 
-.footer p,
-.footer a {
-    color: #9b9b9b;
 
-    transition: 0.3s ease;
-}
-
-.footer a:hover {
-    color: #dc3545;
-
-    padding-right: 6px;
-}
-
-.footer hr {
-    border-color:
-        rgba(255, 255, 255, 0.08);
-}
-
-/* =========================================================
-   ANIMATIONS
-========================================================= */
-
-.fade-up {
-    opacity: 0;
-
-    transform: translateY(30px);
-
-    animation:
-        fadeUp 0.8s forwards;
-}
-
-@keyframes fadeUp {
-    to {
-        opacity: 1;
-
-        transform: none;
-    }
-}
+/* ==========================================
+   GENERAL HOVER UTILITIES
+========================================== */
 
 .scale-hover {
-    transition: 0.35s ease;
+    transition: .35s ease;
 }
 
 .scale-hover:hover {
     transform: scale(1.05);
 }
 
-.rotate-hover {
-    transition: 0.35s ease;
-}
-
-.rotate-hover:hover {
-    transform: rotate(-2deg);
-}
-
-/* =========================================================
-   UTILITIES
-========================================================= */
-
-.rounded-xl {
-    border-radius: 24px;
-}
-
-.bg-gradient-red {
-    background:
-        linear-gradient(
-            135deg,
-            #dc3545,
-            #991b1b
-        );
-}
-
-.border-soft {
-    border:
-        1px solid
-        rgba(255, 255, 255, 0.08);
-}
-
-.shadow-soft {
-    box-shadow: var(--shadow);
-}
-
-.transition {
-    transition: var(--transition);
-}
-
 .hover-up {
-    transition:
-        transform 0.3s ease;
+    transition: .3s ease;
 }
 
 .hover-up:hover {
@@ -1218,8 +733,7 @@ textarea.form-control {
 }
 
 .hover-scale {
-    transition:
-        transform 0.3s ease;
+    transition: .3s ease;
 }
 
 .hover-scale:hover {
@@ -1227,237 +741,17 @@ textarea.form-control {
 }
 
 .hover-shadow {
-    transition:
-        box-shadow 0.3s ease;
+    transition: .3s ease;
 }
 
 .hover-shadow:hover {
     box-shadow: var(--shadow-lg);
 }
 
-/* =========================================================
-   LOADING
-========================================================= */
 
-.loading {
-    pointer-events: none;
-
-    opacity: 0.6;
-}
-
-.spinner {
-    width: 40px;
-    height: 40px;
-
-    border:
-        4px solid
-        rgba(255, 255, 255, 0.15);
-
-    border-top-color: #dc3545;
-
-    border-radius: 50%;
-
-    animation:
-        spin 1s linear infinite;
-}
-
-@keyframes spin {
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-/* =========================================================
-   SELECTION
-========================================================= */
-
-::selection {
-    background: #dc3545;
-
-    color: #fff;
-}
-
-::-moz-selection {
-    background: #dc3545;
-
-    color: #fff;
-}
-
-/* =========================================================
-   ACCORDION
-========================================================= */
-
-.accordion-item {
-    background: #171717;
-
-    border:
-        1px solid
-        rgba(255, 255, 255, 0.07);
-
-    color: #fff;
-}
-
-.accordion-button {
-    background: #171717;
-
-    color: #fff;
-
-    font-weight: 700;
-}
-
-.accordion-button:not(.collapsed) {
-    background:
-        rgba(220, 53, 69, 0.12);
-
-    color: #fff;
-
-    box-shadow: none;
-}
-
-.accordion-button:focus {
-    box-shadow: none;
-}
-
-.accordion-body {
-    background: #151515;
-
-    color: #bdbdbd;
-}
-
-/* =========================================================
-   BADGES
-========================================================= */
-
-.badge.bg-success {
-    background:
-        linear-gradient(
-            135deg,
-            #10b981,
-            #047857
-        ) !important;
-}
-
-.badge.bg-danger {
-    background:
-        linear-gradient(
-            135deg,
-            #dc3545,
-            #991b1b
-        ) !important;
-}
-
-/* =========================================================
-   SOCIAL BUTTONS
-========================================================= */
-
-section.bg-light .btn-outline-dark {
-    border-color: #444;
-
-    color: #ddd;
-
-    background: #171717;
-
-    border-radius: 12px;
-
-    transition: 0.3s ease;
-}
-
-section.bg-light .btn-outline-dark:hover {
-    background: #dc3545;
-
-    border-color: #dc3545;
-
-    color: #fff;
-
-    transform: translateY(-3px);
-}
-
-/* =========================================================
-   BACK TO TOP
-========================================================= */
-
-#backToTop {
-    width: 48px;
-    height: 48px;
-
-    border-radius: 50%;
-
-    display: none;
-
-    align-items: center;
-    justify-content: center;
-
-    font-size: 20px;
-
-    padding: 0 !important;
-
-    box-shadow:
-        0 10px 25px
-        rgba(0, 0, 0, 0.35);
-
-    transition:
-        transform 0.3s ease;
-}
-
-#backToTop:hover {
-    transform: translateY(-4px);
-}
-
-/* =========================================================
-   TECHNOLOGIES
-========================================================= */
-
-section .glass h4 {
-    color: #fff;
-}
-
-section .glass h3 {
-    font-weight: 800;
-}
-
-/* =========================================================
-   MOBILE UTILITIES
-========================================================= */
-
-@media (max-width: 768px) {
-
-    section {
-        padding: 70px 0;
-
-        overflow: hidden;
-    }
-
-    .display-5 {
-        font-size: 2rem;
-    }
-
-    .display-4 {
-        font-size: 2.2rem;
-    }
-
-    .glass {
-        margin-bottom: 15px;
-    }
-
-    #backToTop {
-        width: 42px;
-        height: 42px;
-
-        bottom: 18px !important;
-        left: 18px !important;
-
-        font-size: 17px;
-    }
-}
-
-/* =========================================================
-   NEXORA WEB — RESPONSIVE SYSTEM
-   Part 5/5
-========================================================= */
-
-/* =========================================================
-   LARGE DESKTOP
-========================================================= */
+/* ==========================================
+   TABLET
+========================================== */
 
 @media (max-width: 1200px) {
 
@@ -1468,22 +762,24 @@ section .glass h3 {
     .hero p {
         font-size: 1.2rem;
     }
+
 }
 
-/* =========================================================
+
+/* ==========================================
    TABLET / SMALL LAPTOP
-========================================================= */
+========================================== */
 
 @media (max-width: 992px) {
 
     .hero {
-        text-align: center;
+        min-height: auto;
 
         padding:
             120px 0
             80px;
 
-        min-height: auto;
+        text-align: center;
     }
 
     .hero h1 {
@@ -1499,333 +795,1116 @@ section .glass h3 {
     .hero .btn {
         width: 100%;
 
-        margin-bottom: 15px;
+        margin-bottom: 10px;
     }
 
     .service-card {
         margin-bottom: 20px;
     }
 
-    .navbar-brand img {
-        height: 38px;
-    }
 }
 
-/* =========================================================
-   MOBILE
-========================================================= */
+/* ==========================================
+   PORTFOLIO — DESKTOP
+========================================== */
+
+#portfolio {
+    background: var(--background) !important;
+    color: #fff;
+}
+
+#portfolio .container {
+    position: relative;
+}
+
+#portfolio h2 {
+    color: #fff;
+    font-weight: 900;
+}
+
+#portfolio .text-center > p {
+    color: #999 !important;
+}
+
+
+/* Portfolio grid */
+
+#portfolio .row {
+    align-items: stretch;
+}
+
+
+/* Portfolio card */
+
+.portfolio-card {
+    height: 100%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #191919,
+            #101010
+        ) !important;
+
+    border:
+        1px solid rgba(255,255,255,.07) !important;
+
+    border-radius: 22px !important;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.22) !important;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-9px);
+
+    border-color:
+        rgba(220,53,69,.3) !important;
+
+    box-shadow:
+        0 22px 50px rgba(0,0,0,.45) !important;
+}
+
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.portfolio-card img {
+    width: 100%;
+
+    height: 260px !important;
+
+    object-fit: cover;
+
+    transition:
+        transform .5s ease,
+        filter .5s ease;
+}
+
+.portfolio-card:hover img {
+    transform: scale(1.05);
+
+    filter: brightness(1.08);
+}
+
+
+/* Image wrapper effect */
+
+.portfolio-card {
+    position: relative;
+}
+
+
+/* ==========================================
+   CARD BODY
+========================================== */
+
+.portfolio-card .card-body {
+    background: #181818 !important;
+
+    padding: 20px !important;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.portfolio-card h4 {
+    color: #fff !important;
+
+    font-size: 1.15rem;
+
+    font-weight: 800;
+
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.portfolio-card p {
+    color: #a5a5a5 !important;
+
+    font-size: .88rem;
+
+    line-height: 1.8;
+
+    margin-bottom: 14px;
+}
+
+
+/* ==========================================
+   SERVICE BADGE
+========================================== */
+
+.portfolio-card .badge {
+    width: fit-content;
+
+    background:
+        rgba(220,53,69,.12) !important;
+
+    border:
+        1px solid rgba(220,53,69,.2);
+
+    color: #ff6875 !important;
+
+    border-radius: 9px;
+
+    padding: 6px 10px !important;
+
+    font-size: .72rem !important;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   PROJECT BUTTON
+========================================== */
+
+.portfolio-card .mt-4 {
+    margin-top: auto !important;
+
+    padding-top: 16px;
+}
+
+.portfolio-card .btn {
+    border-radius: 12px;
+
+    padding: 10px 16px;
+
+    font-size: .84rem;
+
+    font-weight: 700;
+
+    border-color:
+        rgba(255,255,255,.18);
+
+    transition: .3s ease;
+}
+
+.portfolio-card .btn:hover {
+    background: #dc3545;
+
+    border-color: #dc3545;
+
+    color: #fff;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   EMPTY PORTFOLIO
+========================================== */
+
+#portfolio .alert {
+    border-radius: 16px;
+
+    background: #181818;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    color: #aaa;
+}
+
+
+/* ==========================================
+   PORTFOLIO — MOBILE
+   3 CARDS PER ROW
+========================================== */
 
 @media (max-width: 768px) {
 
-    /* -----------------------------------------
-       NAVBAR
-    ----------------------------------------- */
-
-    .navbar {
-        padding: 7px 0;
-
-        min-height: 58px;
+    #portfolio {
+        padding-top: 55px !important;
+        padding-bottom: 55px !important;
     }
 
-    .navbar .container {
-        padding-left: 12px;
-        padding-right: 12px;
+    #portfolio .text-center {
+        margin-bottom: 25px !important;
     }
 
-    .navbar-logo {
-        width: 32px;
-        height: 32px;
+    #portfolio h2 {
+        font-size: 1.55rem !important;
     }
 
-    .navbar-brand {
-        gap: 7px;
+    #portfolio .text-center > p {
+        font-size: .78rem;
+
+        line-height: 1.7;
+
+        max-width: 330px;
+
+        margin-left: auto;
+        margin-right: auto;
     }
 
-    .navbar-brand-title {
-        font-size: 0.92rem;
+
+    /* 3 cards */
+
+    #portfolio .row {
+        --bs-gutter-x: 8px;
+        --bs-gutter-y: 10px;
     }
 
-    .navbar-brand-subtitle {
-        display: none;
+    #portfolio .col-12 {
+        width: 33.333333% !important;
+
+        flex: 0 0 33.333333% !important;
+
+        max-width: 33.333333% !important;
     }
 
-    .theme-toggle {
-        width: 34px;
-        height: 34px;
 
-        font-size: 0.82rem;
+    /* Compact card */
+
+    #portfolio .portfolio-card {
+        border-radius: 13px !important;
+
+        box-shadow:
+            0 5px 15px rgba(0,0,0,.22) !important;
     }
 
-    .navbar-toggler {
-        width: 36px;
-        height: 36px;
+    #portfolio .portfolio-card:hover {
+        transform: none;
     }
 
-    .navbar-collapse {
-        margin-top: 8px;
 
-        padding: 8px 0;
+    /* Square-ish image */
+
+    #portfolio .portfolio-card img {
+        width: 100%;
+
+        height: auto !important;
+
+        aspect-ratio: 1 / 1;
+
+        object-fit: cover;
     }
 
-    .navbar-nav {
-        gap: 2px;
+
+    /* Compact body */
+
+    #portfolio .portfolio-card .card-body {
+        padding: 8px !important;
     }
 
-    .navbar .nav-link {
-        padding:
-            8px 12px !important;
 
-        font-size: 0.9rem;
+    /* Title */
+
+    #portfolio .portfolio-card h4 {
+        font-size: .67rem !important;
+
+        line-height: 1.45;
+
+        margin-bottom: 4px;
+
+        display: -webkit-box;
+
+        -webkit-line-clamp: 2;
+
+        -webkit-box-orient: vertical;
+
+        overflow: hidden;
     }
 
-    /* -----------------------------------------
-       BODY
-    ----------------------------------------- */
+
+    /* Description */
+
+    #portfolio .portfolio-card p {
+        font-size: .55rem !important;
+
+        line-height: 1.5;
+
+        margin-bottom: 5px;
+
+        display: -webkit-box;
+
+        -webkit-line-clamp: 2;
+
+        -webkit-box-orient: vertical;
+
+        overflow: hidden;
+    }
+
+
+    /* Badge */
+
+    #portfolio .portfolio-card .badge {
+        font-size: .48rem !important;
+
+        padding: 3px 5px !important;
+
+        border-radius: 5px;
+
+        max-width: 100%;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        white-space: nowrap;
+    }
+
+
+    /* Button */
+
+    #portfolio .portfolio-card .mt-4 {
+        padding-top: 5px;
+
+        margin-top: auto !important;
+    }
+
+    #portfolio .portfolio-card .btn {
+        width: 100%;
+
+        padding: 5px 3px !important;
+
+        font-size: .52rem !important;
+
+        line-height: 1.2;
+
+        border-radius: 6px;
+    }
+
+}
+
+
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
+@media (max-width: 390px) {
+
+    #portfolio .row {
+        --bs-gutter-x: 6px;
+        --bs-gutter-y: 8px;
+    }
+
+    #portfolio .portfolio-card .card-body {
+        padding: 7px !important;
+    }
+
+    #portfolio .portfolio-card h4 {
+        font-size: .61rem !important;
+    }
+
+    #portfolio .portfolio-card p {
+        font-size: .51rem !important;
+    }
+
+    #portfolio .portfolio-card .btn {
+        font-size: .48rem !important;
+
+        padding: 4px 2px !important;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE — FINAL MOBILE 2026
+========================================== */
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+    section {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 3.3rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE — 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+    html {
+        scroll-behavior: smooth;
+    }
 
     body {
         overflow-x: hidden;
     }
 
-    /* -----------------------------------------
+    section {
+        padding: 55px 0;
+        overflow: hidden;
+    }
+
+
+    /* ======================================
+       NAVBAR
+    ====================================== */
+
+    .navbar {
+        min-height: 56px !important;
+        height: 56px !important;
+
+        padding: 5px 0 !important;
+
+        background:
+            rgba(10,10,10,.96) !important;
+
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        border-bottom:
+            1px solid rgba(255,255,255,.07);
+
+        transition:
+            background .25s ease,
+            box-shadow .25s ease;
+    }
+
+    .navbar.scrolled {
+        padding: 5px 0 !important;
+
+        box-shadow:
+            0 8px 25px rgba(0,0,0,.25);
+    }
+
+    .navbar .container {
+        min-height: 46px;
+
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+
+        display: flex;
+        align-items: center;
+    }
+
+
+    /* Brand */
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+
+        gap: 7px;
+
+        padding: 0 !important;
+        margin: 0 !important;
+
+        height: 40px;
+    }
+
+    .navbar-logo {
+        width: 30px !important;
+        height: 30px !important;
+
+        object-fit: contain;
+    }
+
+    .navbar-brand-title {
+        font-size: .9rem !important;
+
+        line-height: 1 !important;
+
+        font-weight: 800;
+
+        white-space: nowrap;
+    }
+
+    .navbar-brand-subtitle {
+        display: none !important;
+    }
+
+
+    /* Theme */
+
+    .theme-toggle {
+        width: 33px !important;
+        height: 33px !important;
+
+        min-width: 33px !important;
+
+        padding: 0 !important;
+        margin: 0 5px !important;
+
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        font-size: .78rem !important;
+
+        flex-shrink: 0;
+    }
+
+
+    /* Menu button */
+
+    .navbar-toggler {
+        width: 35px !important;
+        height: 35px !important;
+
+        padding: 0 !important;
+        margin: 0 !important;
+
+        border: 0 !important;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 10px;
+    }
+
+
+    /* Dropdown */
+
+    .navbar-collapse {
+        margin-top: 7px !important;
+
+        padding: 6px !important;
+
+        background:
+            rgba(18,18,18,.98);
+
+        border:
+            1px solid rgba(255,255,255,.07);
+
+        border-radius: 14px;
+
+        box-shadow:
+            0 18px 45px rgba(0,0,0,.45);
+    }
+
+    .navbar-nav {
+        gap: 2px !important;
+    }
+
+    .navbar .nav-link {
+        padding: 8px 11px !important;
+
+        margin: 1px 0;
+
+        font-size: .86rem !important;
+
+        border-radius: 9px;
+    }
+
+
+    /* ======================================
        HERO
-    ----------------------------------------- */
+    ====================================== */
 
     .hero {
-        text-align: center;
-
         min-height: auto;
 
         padding:
-            120px 0
-            70px;
+            100px 0
+            60px;
+
+        text-align: center;
     }
 
     .hero h1 {
-        font-size: 2.5rem;
+        font-size: 2.5rem !important;
+
+        line-height: 1.25;
     }
 
     .hero p {
         font-size: 1rem !important;
 
-        padding: 0 15px;
+        line-height: 1.8;
+
+        padding:
+            0 15px;
+
+        margin-bottom: 28px;
     }
 
     .hero .btn {
         width: 100%;
+
+        padding: 13px 20px;
+
+        font-size: .95rem;
     }
 
-    .hero::before {
-        background-size: 280px;
+    .hero .row {
+        margin-top: 30px !important;
     }
 
-    .hero::after {
-        width: 500px;
-        height: 500px;
-
-        top: -180px;
-        right: -180px;
+    .hero-scroll {
+        display: none;
     }
 
-    /* -----------------------------------------
-       SERVICES
-    ----------------------------------------- */
 
-    .service-card {
-        margin-bottom: 20px;
-    }
-
-    .service-card i {
-        font-size: 48px;
-
-        margin-bottom: 15px;
-    }
-
-    .service-card h4 {
-        font-size: 18px;
-    }
-
-    .service-card p {
-        font-size: 13px;
-    }
-
-    /* -----------------------------------------
-       GENERAL CARDS
-    ----------------------------------------- */
-
-    .card-body {
-        padding: 20px !important;
-    }
-
-    /* -----------------------------------------
-       SECTIONS
-    ----------------------------------------- */
-
-    section {
-        overflow: hidden;
-    }
-
-    /* -----------------------------------------
-       HEADINGS
-    ----------------------------------------- */
+    /* ======================================
+       SECTION TITLES
+    ====================================== */
 
     .display-5 {
-        font-size: 2rem;
+        font-size: 1.8rem !important;
+
+        line-height: 1.4;
     }
 
     .display-4 {
-        font-size: 2.2rem;
-    }
-
-    /* -----------------------------------------
-       IMAGES
-    ----------------------------------------- */
-
-    img {
-        max-width: 100%;
-
-        height: auto;
-    }
-
-    /* -----------------------------------------
-       GLASS
-    ----------------------------------------- */
-
-    .glass {
-        margin-bottom: 15px;
-    }
-
-    /* -----------------------------------------
-       LANGUAGE SWITCH
-    ----------------------------------------- */
-
-    .language-switch {
-        left: 10px;
-        top: 10px;
-    }
-}
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 576px) {
-
-    h1 {
-        font-size: 2rem !important;
-    }
-
-    h2 {
-        font-size: 1.7rem !important;
-    }
-
-    h3 {
-        font-size: 1.35rem;
-    }
-
-    .hero h1 {
         font-size: 2.2rem !important;
     }
 
-    .hero p {
-        font-size: 0.95rem !important;
+
+    /* ======================================
+       SERVICES — 3 COLUMNS
+    ====================================== */
+
+    #services .row {
+        --bs-gutter-x: 8px;
+        --bs-gutter-y: 10px;
     }
 
-    .navbar-brand {
-        font-size: 1.2rem;
+    #services .col-12 {
+        width: 33.333333%;
+
+        flex: 0 0 33.333333%;
+
+        max-width: 33.333333%;
     }
 
-    .navbar-brand img {
-        height: 32px;
+    .service-card {
+        border-radius: 14px !important;
+
+        margin-bottom: 0 !important;
+
+        box-shadow:
+            0 5px 15px rgba(0,0,0,.22);
     }
+
+    .service-card:hover {
+        transform: none;
+    }
+
+    .service-card .card-body {
+        padding: 10px 6px !important;
+    }
+
+    .service-card i {
+        width: 48px;
+        height: 48px;
+
+        font-size: 20px !important;
+
+        border-radius: 13px;
+
+        margin-bottom: 8px !important;
+    }
+
+    .service-card h4 {
+        font-size: .7rem !important;
+
+        line-height: 1.45;
+
+        margin-bottom: 5px;
+    }
+
+    .service-card p {
+        font-size: .55rem !important;
+
+        line-height: 1.5;
+
+        margin-bottom: 5px;
+
+        display: -webkit-box;
+
+        -webkit-line-clamp: 2;
+
+        -webkit-box-orient: vertical;
+
+        overflow: hidden;
+    }
+
+    .service-card .badge {
+        font-size: .48rem !important;
+
+        padding: 3px 5px !important;
+
+        border-radius: 5px;
+    }
+
+    .service-card .mt-4 {
+        margin-top: 7px !important;
+    }
+
+    .service-card .btn-outline-danger {
+        width: 100%;
+
+        padding: 5px 2px;
+
+        font-size: .5rem;
+
+        border-radius: 6px;
+    }
+
+
+    /* ======================================
+       PORTFOLIO
+       3 COLUMNS
+    ====================================== */
+
+    #portfolio .row {
+        --bs-gutter-x: 8px;
+        --bs-gutter-y: 10px;
+    }
+
+    #portfolio .col-12 {
+        width: 33.333333%;
+
+        flex: 0 0 33.333333%;
+
+        max-width: 33.333333%;
+    }
+
+    .portfolio-card {
+        border-radius: 13px !important;
+
+        box-shadow:
+            0 5px 15px rgba(0,0,0,.25) !important;
+    }
+
+    .portfolio-card:hover {
+        transform: none;
+    }
+
+    .portfolio-card img {
+        width: 100%;
+
+        height: auto !important;
+
+        aspect-ratio: 1 / 1;
+
+        object-fit: cover;
+    }
+
+    .portfolio-card .card-body {
+        padding: 8px !important;
+    }
+
+    .portfolio-card h4 {
+        font-size: .68rem !important;
+
+        line-height: 1.45;
+
+        margin-bottom: 4px;
+
+        display: -webkit-box;
+
+        -webkit-line-clamp: 2;
+
+        -webkit-box-orient: vertical;
+
+        overflow: hidden;
+    }
+
+    .portfolio-card p {
+        font-size: .55rem !important;
+
+        line-height: 1.5;
+
+        margin-bottom: 5px;
+
+        display: -webkit-box;
+
+        -webkit-line-clamp: 2;
+
+        -webkit-box-orient: vertical;
+
+        overflow: hidden;
+    }
+
+    .portfolio-card .badge {
+        font-size: .48rem !important;
+
+        padding: 3px 5px !important;
+
+        border-radius: 5px;
+    }
+
+    .portfolio-card .mt-4 {
+        margin-top: 6px !important;
+
+        padding-top: 0;
+    }
+
+    .portfolio-card .btn {
+        width: 100%;
+
+        padding: 5px 3px !important;
+
+        font-size: .52rem !important;
+
+        line-height: 1.2;
+
+        border-radius: 6px;
+    }
+
+
+    /* ======================================
+       GENERAL CARDS
+    ====================================== */
+
+    .card {
+        border-radius: 16px;
+    }
+
+    .card-body {
+        padding: 18px !important;
+    }
+
+
+    /* ======================================
+       GLASS
+    ====================================== */
+
+    .glass {
+        border-radius: 15px;
+
+        margin-bottom: 10px;
+    }
+
+
+    /* ======================================
+       FORMS
+    ====================================== */
+
+    .form-control,
+    .form-select {
+        padding: 12px 13px;
+
+        font-size: .86rem;
+
+        border-radius: 12px;
+    }
+
+    textarea.form-control {
+        min-height: 130px;
+    }
+
+    #drop-area {
+        padding: 25px 15px;
+
+        border-radius: 15px;
+    }
+
+    .upload-icon {
+        font-size: 42px;
+
+        margin-bottom: 10px;
+    }
+
+
+    /* ======================================
+       BUTTONS
+    ====================================== */
 
     .btn-lg {
         padding:
             12px 20px;
 
-        font-size: 1rem;
+        font-size:
+            .95rem;
     }
 
-    footer {
-        font-size: 14px;
+
+    /* ======================================
+       ABOUT
+    ====================================== */
+
+    #about img {
+        max-width: 75%;
+
+        margin:
+            0 auto;
     }
+
+
+    /* ======================================
+       TECHNOLOGIES
+    ====================================== */
+
+    .technology-card {
+        padding: 12px !important;
+    }
+
+
+    /* ======================================
+       FOOTER
+    ====================================== */
+
+    footer {
+        font-size: .85rem;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL PHONES — 576px
+========================================== */
+
+@media (max-width: 576px) {
+
+    section {
+        padding: 48px 0;
+    }
+
+    .hero {
+        padding:
+            90px 0
+            50px;
+    }
+
+    .hero h1 {
+        font-size: 2.15rem !important;
+    }
+
+    .hero p {
+        font-size: .9rem !important;
+    }
+
+    .navbar-brand-title {
+        font-size: .84rem !important;
+    }
+
+    .navbar-logo {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .theme-toggle {
+        width: 31px !important;
+        height: 31px !important;
+
+        min-width: 31px !important;
+    }
+
+    .navbar-toggler {
+        width: 33px !important;
+        height: 33px !important;
+    }
+
 
     /* Services */
 
-    .service-card h5,
-    .service-card h4 {
-        font-size: 17px;
+    #services .service-card .card-body {
+        padding: 8px 5px !important;
     }
+
+    #services .service-card i {
+        width: 42px;
+        height: 42px;
+
+        font-size: 17px !important;
+
+        border-radius: 11px;
+    }
+
+    #services .service-card h4 {
+        font-size: .63rem !important;
+    }
+
+    #services .service-card p {
+        font-size: .5rem !important;
+    }
+
 
     /* Portfolio */
 
-    .portfolio-card {
-        border-radius: 10px;
+    .portfolio-card .card-body {
+        padding: 7px !important;
     }
 
-    /* Technology cards */
-
-    section .glass {
-        padding: 16px !important;
+    .portfolio-card h4 {
+        font-size: .61rem !important;
     }
 
-    section .glass h4 {
-        font-size: 14px;
+    .portfolio-card p {
+        font-size: .5rem !important;
     }
+
+    .portfolio-card .btn {
+        font-size: .48rem !important;
+
+        padding: 4px 2px !important;
+    }
+
 }
 
-/* =========================================================
-   EXTRA SMALL PHONES
-========================================================= */
 
-@media (max-width: 400px) {
+/* ==========================================
+   EXTRA SMALL — 390px
+========================================== */
 
-    .hero {
-        padding-top: 105px;
+@media (max-width: 390px) {
+
+    .navbar {
+        height: 52px !important;
+
+        min-height: 52px !important;
+    }
+
+    .navbar-brand-title {
+        font-size: .8rem !important;
+    }
+
+    .navbar-logo {
+        width: 26px !important;
+        height: 26px !important;
+    }
+
+    .theme-toggle {
+        width: 29px !important;
+        height: 29px !important;
+
+        min-width: 29px !important;
+    }
+
+    .navbar-toggler {
+        width: 31px !important;
+        height: 31px !important;
     }
 
     .hero h1 {
         font-size: 2rem !important;
     }
 
-    .hero p {
-        font-size: 0.88rem !important;
-    }
-
-    .navbar-brand-title {
-        font-size: 0.85rem;
-    }
-
-    .navbar-logo {
-        width: 29px;
-        height: 29px;
-    }
-
-    /* Keep portfolio compact */
-
-    #portfolio .portfolio-card img {
-        height: 82px;
-    }
 }
-
-/* =========================================================
-   ACCESSIBILITY
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-
-        animation-iteration-count: 1 !important;
-
-        scroll-behavior: auto !important;
-
-        transition-duration: 0.01ms !important;
-    }
-}
-
-/* =========================================================
-   END OF NEXORA WEB CSS
-========================================================= */
