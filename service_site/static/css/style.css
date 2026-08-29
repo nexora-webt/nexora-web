@@ -1264,163 +1264,6 @@ section {
         overflow: hidden;
     }
 
-
-    /* ======================================
-       NAVBAR
-    ====================================== */
-
-    .navbar {
-        min-height: 56px !important;
-        height: 56px !important;
-
-        padding: 5px 0 !important;
-
-        background:
-            rgba(10,10,10,.96) !important;
-
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-
-        border-bottom:
-            1px solid rgba(255,255,255,.07);
-
-        transition:
-            background .25s ease,
-            box-shadow .25s ease;
-    }
-
-    .navbar.scrolled {
-        padding: 5px 0 !important;
-
-        box-shadow:
-            0 8px 25px rgba(0,0,0,.25);
-    }
-
-    .navbar .container {
-        min-height: 46px;
-
-        padding-left: 10px !important;
-        padding-right: 10px !important;
-
-        display: flex;
-        align-items: center;
-    }
-
-
-    /* Brand */
-
-    .navbar-brand {
-        display: flex;
-        align-items: center;
-
-        gap: 7px;
-
-        padding: 0 !important;
-        margin: 0 !important;
-
-        height: 40px;
-    }
-
-    .navbar-logo {
-        width: 30px !important;
-        height: 30px !important;
-
-        object-fit: contain;
-    }
-
-    .navbar-brand-title {
-        font-size: .9rem !important;
-
-        line-height: 1 !important;
-
-        font-weight: 800;
-
-        white-space: nowrap;
-    }
-
-    .navbar-brand-subtitle {
-        display: none !important;
-    }
-
-
-    /* Theme */
-
-    .theme-toggle {
-        width: 33px !important;
-        height: 33px !important;
-
-        min-width: 33px !important;
-
-        padding: 0 !important;
-        margin: 0 5px !important;
-
-        display: inline-flex;
-
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 50%;
-
-        font-size: .78rem !important;
-
-        flex-shrink: 0;
-    }
-
-
-    /* Menu button */
-
-    .navbar-toggler {
-        width: 35px !important;
-        height: 35px !important;
-
-        padding: 0 !important;
-        margin: 0 !important;
-
-        border: 0 !important;
-
-        display: flex;
-
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 10px;
-    }
-
-
-    /* Dropdown */
-
-    .navbar-collapse {
-        margin-top: 7px !important;
-
-        padding: 6px !important;
-
-        background:
-            rgba(18,18,18,.98);
-
-        border:
-            1px solid rgba(255,255,255,.07);
-
-        border-radius: 14px;
-
-        box-shadow:
-            0 18px 45px rgba(0,0,0,.45);
-    }
-
-    .navbar-nav {
-        gap: 2px !important;
-    }
-
-    .navbar .nav-link {
-        padding: 8px 11px !important;
-
-        margin: 1px 0;
-
-        font-size: .86rem !important;
-
-        border-radius: 9px;
-    }
-
-
     /* ======================================
        HERO
     ====================================== */
@@ -1776,100 +1619,6 @@ section {
 
 }
 
-
-/* ==========================================
-   SMALL PHONES — 576px
-========================================== */
-
-@media (max-width: 576px) {
-
-    section {
-        padding: 48px 0;
-    }
-
-    .hero {
-        padding:
-            90px 0
-            50px;
-    }
-
-    .hero h1 {
-        font-size: 2.15rem !important;
-    }
-
-    .hero p {
-        font-size: .9rem !important;
-    }
-
-    .navbar-brand-title {
-        font-size: .84rem !important;
-    }
-
-    .navbar-logo {
-        width: 28px !important;
-        height: 28px !important;
-    }
-
-    .theme-toggle {
-        width: 31px !important;
-        height: 31px !important;
-
-        min-width: 31px !important;
-    }
-
-    .navbar-toggler {
-        width: 33px !important;
-        height: 33px !important;
-    }
-
-
-    /* Services */
-
-    #services .service-card .card-body {
-        padding: 8px 5px !important;
-    }
-
-    #services .service-card i {
-        width: 42px;
-        height: 42px;
-
-        font-size: 17px !important;
-
-        border-radius: 11px;
-    }
-
-    #services .service-card h4 {
-        font-size: .63rem !important;
-    }
-
-    #services .service-card p {
-        font-size: .5rem !important;
-    }
-
-
-    /* Portfolio */
-
-    .portfolio-card .card-body {
-        padding: 7px !important;
-    }
-
-    .portfolio-card h4 {
-        font-size: .61rem !important;
-    }
-
-    .portfolio-card p {
-        font-size: .5rem !important;
-    }
-
-    .portfolio-card .btn {
-        font-size: .48rem !important;
-
-        padding: 4px 2px !important;
-    }
-
-}
-
-
 /* ==========================================
    EXTRA SMALL — 390px
 ========================================== */
@@ -1907,4 +1656,380 @@ section {
         font-size: 2rem !important;
     }
 
+}
+
+/* =========================================================
+   NEXORA WEB — FINAL MOBILE / NAVBAR
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    /* ---------- NAVBAR ---------- */
+
+    .navbar {
+        min-height: 54px !important;
+        height: 54px !important;
+        padding: 5px 10px !important;
+        margin: 0 !important;
+    }
+
+    .navbar .container {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        max-width: 100% !important;
+    }
+
+    .navbar-brand {
+        gap: 6px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .navbar-logo {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .navbar-brand-title {
+        font-size: .86rem !important;
+        line-height: 1.1 !important;
+    }
+
+    .navbar-brand-subtitle {
+        display: none !important;
+    }
+
+    /* دکمه‌های سمت راست */
+
+    .theme-toggle {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        padding: 0 !important;
+        font-size: 13px !important;
+        margin: 0 !important;
+    }
+
+    .navbar-toggler {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .navbar-toggler-icon {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* فاصله اضافی داخل Navbar */
+
+    .navbar-collapse {
+        margin-top: 6px !important;
+        padding: 5px 0 !important;
+    }
+
+    .navbar-nav {
+        gap: 0 !important;
+    }
+
+    .navbar .nav-link {
+        padding: 7px 10px !important;
+        font-size: .85rem !important;
+    }
+
+
+    /* ---------- GENERAL MOBILE ---------- */
+
+    body {
+        overflow-x: hidden !important;
+    }
+
+    section {
+        padding: 55px 0 !important;
+        overflow: hidden !important;
+    }
+
+    .container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+
+    /* ---------- HERO ---------- */
+
+    .hero {
+        min-height: calc(100vh - 54px) !important;
+        padding: 70px 0 50px !important;
+        text-align: center !important;
+    }
+
+    .hero h1 {
+        font-size: 2.35rem !important;
+        line-height: 1.25 !important;
+        margin-bottom: 15px !important;
+    }
+
+    .hero p {
+        font-size: .95rem !important;
+        line-height: 1.8 !important;
+        margin-bottom: 25px !important;
+    }
+
+    .hero .btn {
+        width: 100% !important;
+        padding: 13px 18px !important;
+        font-size: .9rem !important;
+        border-radius: 13px !important;
+    }
+
+
+    /* ---------- SERVICE CARDS ----------
+       سه‌تایی در موبایل
+    */
+
+    #services .row {
+        --bs-gutter-x: 8px !important;
+        --bs-gutter-y: 8px !important;
+    }
+
+    #services .col-12,
+    #services .col-md-6,
+    #services .col-lg-4 {
+        width: 33.333333% !important;
+        flex: 0 0 33.333333% !important;
+        max-width: 33.333333% !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+
+    .service-card {
+        border-radius: 13px !important;
+        margin: 0 !important;
+        min-height: 145px !important;
+    }
+
+    .service-card .card-body {
+        padding: 10px 6px !important;
+    }
+
+    .service-card i {
+        font-size: 27px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .service-card h4,
+    .service-card h5 {
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 5px !important;
+    }
+
+    .service-card p {
+        font-size: 8px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 7px !important;
+    }
+
+    .service-card .badge {
+        font-size: 7px !important;
+        padding: 4px 5px !important;
+    }
+
+    .service-card .btn {
+        font-size: 7px !important;
+        padding: 5px 6px !important;
+        border-radius: 7px !important;
+    }
+
+
+    /* ---------- PORTFOLIO ----------
+       سه‌تایی، جمع‌وجور ولی زیبا
+    */
+
+    #portfolio .row {
+        --bs-gutter-x: 8px !important;
+        --bs-gutter-y: 10px !important;
+    }
+
+    #portfolio .col-12,
+    #portfolio .col-md-6,
+    #portfolio .col-lg-4 {
+        width: 33.333333% !important;
+        flex: 0 0 33.333333% !important;
+        max-width: 33.333333% !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+
+    .portfolio-card {
+        border-radius: 13px !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .portfolio-card img {
+        width: 100% !important;
+        height: 105px !important;
+        object-fit: cover !important;
+    }
+
+    .portfolio-card .card-body {
+        padding: 9px !important;
+    }
+
+    .portfolio-card h4 {
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 4px !important;
+    }
+
+    .portfolio-card p {
+        font-size: 8px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 5px !important;
+    }
+
+    .portfolio-card .badge {
+        font-size: 6.5px !important;
+        padding: 3px 5px !important;
+    }
+
+    .portfolio-card .btn {
+        font-size: 7px !important;
+        padding: 5px 3px !important;
+        border-radius: 7px !important;
+    }
+
+
+    /* ---------- WHY NEXORA ---------- */
+
+    .glass {
+        border-radius: 14px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .glass.p-4 {
+        padding: 12px !important;
+    }
+
+
+    /* ---------- TITLES ---------- */
+
+    .display-5 {
+        font-size: 1.65rem !important;
+    }
+
+    .display-4 {
+        font-size: 2rem !important;
+    }
+
+
+    /* ---------- FORMS ---------- */
+
+    .card {
+        border-radius: 16px !important;
+    }
+
+    .card-body {
+        padding: 16px !important;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 11px 12px !important;
+        font-size: 13px !important;
+        border-radius: 11px !important;
+    }
+
+    textarea.form-control {
+        min-height: 130px !important;
+    }
+
+    #drop-area {
+        padding: 25px 12px !important;
+        border-radius: 15px !important;
+    }
+
+    .upload-icon {
+        font-size: 40px !important;
+        margin-bottom: 10px !important;
+    }
+
+
+    /* ---------- BUTTONS ---------- */
+
+    .btn-lg {
+        padding: 11px 18px !important;
+        font-size: .9rem !important;
+        border-radius: 11px !important;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 576px) {
+
+    .navbar {
+        height: 52px !important;
+        min-height: 52px !important;
+        padding: 4px 8px !important;
+    }
+
+    .navbar-logo {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .navbar-brand-title {
+        font-size: .8rem !important;
+    }
+
+    .theme-toggle,
+    .navbar-toggler {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+    }
+
+    .hero {
+        min-height: calc(100vh - 52px) !important;
+        padding-top: 55px !important;
+    }
+
+    .hero h1 {
+        font-size: 2.1rem !important;
+    }
+
+    .hero p {
+        font-size: .9rem !important;
+    }
+
+    .service-card {
+        min-height: 135px !important;
+    }
+
+    .portfolio-card img {
+        height: 90px !important;
+    }
+
+    .portfolio-card .card-body {
+        padding: 7px !important;
+    }
+
+    .portfolio-card h4 {
+        font-size: 10px !important;
+    }
+
+    .portfolio-card p {
+        font-size: 7px !important;
+    }
+
+    .portfolio-card .btn {
+        font-size: 6.5px !important;
+    }
 }
