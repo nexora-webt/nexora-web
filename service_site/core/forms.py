@@ -1,432 +1,82 @@
-# ==========================================================
-# IMPORTS
-# ==========================================================
-
 from django import forms
-from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
+from django.utils import timezone
+import re
 
 from .models import (
-    Order,
-    OrderFile,
-    Ticket,
-    TicketReply,
-    TicketAttachment,
     ContactMessage,
+    Order,
     JobApplication,
-    Project,
-    ProjectTask,
-    SupportTicket,
-    VersionHistory,
-    Contract,
-    Report,
-    ProjectProgress,
-    Timeline,
+    Ticket,
     Review,
+    Timeline,
+    ProjectTask,
+    ProjectProgress,
+    VersionHistory,
+    Notification,
+    Payment,
+    Report,
+    Invoice,
+    CompanySetting,
+    SupportTicket,
+    Contract,
+    Service,
 )
 
+phone_validator = RegexValidator(
+    regex=r"^09\d{9}$",
+    message="شماره موبایل معتبر نیست.",
+)
 
-# ==========================================================
-# COMMON STYLES
-# ==========================================================
+class BaseStyledForm(forms.ModelForm):
 
-FORM_CONTROL_CLASS = "form-control"
+    def __init__(self, *args, **kwargs):
 
+        super().__init__(*args, **kwargs)
 
-def add_form_control_classes(form):
+        for field in self.fields.values():
 
-    for field in form.fields.values():
+            field.widget.attrs.setdefault(
+                "class",
+                "form-control",
+            )
 
-        existing_class = field.widget.attrs.get(
-            "class",
-            ""
+            field.widget.attrs.setdefault(
+                "autocomplete",
+                "off",
+            )
+
+class DateInput(forms.DateInput):
+
+    input_type = "date"
+
+class DateTimeInput(forms.DateTimeInput):
+
+    input_type = "datetime-local"
+
+class LargeTextarea(forms.Textarea):
+
+    def __init__(self, *args, **kwargs):
+
+        kwargs.setdefault(
+            "attrs",
+            {
+                "rows": 6,
+                "class": "form-control",
+            },
         )
-
-        field.widget.attrs["class"] = (
-            f"{existing_class} {FORM_CONTROL_CLASS}"
-        ).strip()
-
-
-# ==========================================================
-# ORDER FORM
-# ==========================================================
-
-class OrderForm(forms.ModelForm):
-
-    class Meta:
-
-        model = Order
-
-        fields = [
-            "service",
-            "name",
-            "phone",
-            "email",
-            "title",
-            "description",
-            "attachment",
-        ]
-
-        widgets = {
-
-            "service": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "name": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "نام و نام خانوادگی",
-                }
-            ),
-
-            "phone": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "09123456789",
-                    "dir": "ltr",
-                }
-            ),
-
-            "email": forms.EmailInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "example@email.com",
-                    "dir": "ltr",
-                }
-            ),
-
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "عنوان پروژه",
-                }
-            ),
-
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 6,
-                    "placeholder": "توضیحات کامل پروژه را بنویسید...",
-                }
-            ),
-
-            "attachment": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-        }
-
-        labels = {
-
-            "service": "سرویس موردنظر",
-
-            "name": "نام و نام خانوادگی",
-
-            "phone": "شماره موبایل",
-
-            "email": "ایمیل",
-
-            "title": "عنوان پروژه",
-
-            "description": "توضیحات پروژه",
-
-            "attachment": "فایل پیوست",
-        }
-
-
-    def __init__(self, *args, **kwargs):
-
         super().__init__(*args, **kwargs)
-
-        self.fields["service"].required = False
-
-        self.fields["email"].required = False
-
-        self.fields["attachment"].required = False
-
-
-# ==========================================================
-# ORDER FILE FORM
-# ==========================================================
-
-class OrderFileForm(forms.ModelForm):
-
-    class Meta:
-
-        model = OrderFile
-
-        fields = [
-            "file",
-            "title",
-            "file_type",
-            "description",
-            "is_public",
-        ]
-
-        widgets = {
-
-            "file": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "عنوان فایل",
-                }
-            ),
-
-            "file_type": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 4,
-                }
-            ),
-
-            "is_public": forms.CheckboxInput(
-                attrs={
-                    "class": "form-check-input",
-                }
-            ),
-        }
-
-
-# ==========================================================
-# TICKET FORM
-# ==========================================================
-
-class TicketForm(forms.ModelForm):
-
-    class Meta:
-
-        model = Ticket
-
-        fields = [
-            "order",
-            "subject",
-            "message",
-            "category",
-            "priority",
-            "attachment",
-        ]
-
-        widgets = {
-
-            "order": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "subject": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "موضوع تیکت",
-                }
-            ),
-
-            "message": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 7,
-                    "placeholder": "پیام خود را بنویسید...",
-                }
-            ),
-
-            "category": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "priority": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "attachment": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-        }
-
-        labels = {
-
-            "order": "سفارش مرتبط",
-
-            "subject": "موضوع",
-
-            "message": "پیام",
-
-            "category": "دسته‌بندی",
-
-            "priority": "اولویت",
-
-            "attachment": "فایل پیوست",
-        }
-
-
-    def __init__(self, *args, **kwargs):
-
-        super().__init__(*args, **kwargs)
-
-        self.fields["order"].required = False
-
-        self.fields["attachment"].required = False
-
-
-# ==========================================================
-# TICKET REPLY FORM
-# ==========================================================
-
-class TicketReplyForm(forms.ModelForm):
-
-    class Meta:
-
-        model = TicketReply
-
-        fields = [
-            "message",
-        ]
-
-        widgets = {
-
-            "message": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 6,
-                    "placeholder": "پاسخ خود را بنویسید...",
-                }
-            ),
-        }
-
-        labels = {
-
-            "message": "پاسخ",
-        }
-
-
-# ==========================================================
-# TICKET ATTACHMENT FORM
-# ==========================================================
-
-class TicketAttachmentForm(forms.ModelForm):
-
-    class Meta:
-
-        model = TicketAttachment
-
-        fields = [
-            "file",
-            "title",
-        ]
-
-        widgets = {
-
-            "file": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "عنوان فایل",
-                }
-            ),
-        }
-
-
-# ==========================================================
-# SUPPORT TICKET FORM
-# ==========================================================
-
-class SupportTicketForm(forms.ModelForm):
-
-    class Meta:
-
-        model = SupportTicket
-
-        fields = [
-            "subject",
-            "message",
-            "priority",
-            "attachment",
-        ]
-
-        widgets = {
-
-            "subject": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "موضوع",
-                }
-            ),
-
-            "message": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 7,
-                    "placeholder": "مشکل یا درخواست خود را توضیح دهید...",
-                }
-            ),
-
-            "priority": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "attachment": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-        }
-
-        labels = {
-
-            "subject": "موضوع",
-
-            "message": "پیام",
-
-            "priority": "اولویت",
-
-            "attachment": "فایل پیوست",
-        }
-
-
-    def __init__(self, *args, **kwargs):
-
-        super().__init__(*args, **kwargs)
-
-        self.fields["attachment"].required = False
-
-
 # ==========================================================
 # CONTACT FORM
 # ==========================================================
-
-class ContactMessageForm(forms.ModelForm):
-
+class ContactForm(BaseStyledForm):
+    phone = forms.CharField(
+        label="شماره تماس",
+        validators=[phone_validator],
+        max_length=11,
+    )
     class Meta:
-
         model = ContactMessage
-
         fields = [
             "name",
             "email",
@@ -434,391 +84,748 @@ class ContactMessageForm(forms.ModelForm):
             "subject",
             "message",
         ]
-
         widgets = {
-
             "name": forms.TextInput(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
                     "placeholder": "نام و نام خانوادگی",
                 }
             ),
-
             "email": forms.EmailInput(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
                     "placeholder": "example@email.com",
-                    "dir": "ltr",
                 }
             ),
-
             "phone": forms.TextInput(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
                     "placeholder": "09123456789",
-                    "dir": "ltr",
                 }
             ),
-
             "subject": forms.TextInput(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
                     "placeholder": "موضوع پیام",
                 }
             ),
-
-            "message": forms.Textarea(
+            "message": LargeTextarea(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
                     "rows": 6,
                     "placeholder": "پیام خود را بنویسید...",
                 }
             ),
         }
-
-        labels = {
-
-            "name": "نام",
-
-            "email": "ایمیل",
-
-            "phone": "شماره موبایل",
-
-            "subject": "موضوع",
-
-            "message": "پیام",
+    def clean_name(self):
+        name = self.cleaned_data["name"].strip()
+        if len(name) < 3:
+            raise forms.ValidationError(
+                "نام وارد شده معتبر نیست."
+            )
+        return name
+    def clean_subject(self):
+        subject = self.cleaned_data["subject"].strip()
+        if len(subject) < 5:
+            raise forms.ValidationError(
+                "موضوع خیلی کوتاه است."
+            )
+        return subject
+    def clean_message(self):
+        message = self.cleaned_data["message"].strip()
+        if len(message) < 15:
+            raise forms.ValidationError(
+                "متن پیام باید حداقل ۱۵ کاراکتر باشد."
+            )
+        return message
+    def clean(self):
+        cleaned_data = super().clean()
+        email = cleaned_data.get("email")
+        message = cleaned_data.get("message")
+        if email and message:
+            if email.lower() in message.lower():
+                raise forms.ValidationError(
+                    "ایمیل را داخل متن پیام وارد نکنید."
+                )
+        return cleaned_data
+# ==========================================================
+# ORDER FORM
+# ==========================================================
+class OrderForm(BaseStyledForm):
+    phone = forms.CharField(
+        label="شماره تماس",
+        validators=[phone_validator],
+        max_length=11,
+    )
+    class Meta:
+        model = Order
+        fields = [
+            "service",
+            "name",
+            "email",
+            "phone",
+            "description",
+            "attachment",
+        ]
+        widgets = {
+            "service": forms.Select(),
+            "name": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "نام و نام خانوادگی",
+                }
+            ),
+            "email": forms.EmailInput(
+                attrs={
+                    "placeholder": "example@email.com",
+                }
+            ),
+            "phone": forms.TextInput(
+                attrs={
+                    "placeholder": "09123456789",
+                }
+            ),
+            "description": LargeTextarea(
+                attrs={
+                    "placeholder": "توضیحات کامل پروژه",
+                }
+            ),
         }
-
-
-    def __init__(self, *args, **kwargs):
-
-        super().__init__(*args, **kwargs)
-
-        self.fields["phone"].required = False
-
-
+    def clean_service(self):
+        service = self.cleaned_data["service"]
+        if not service.is_active:
+            raise forms.ValidationError(
+                "این سرویس در حال حاضر غیرفعال است."
+            )
+        return service
+    def clean_description(self):
+        description = self.cleaned_data["description"].strip()
+        if len(description) < 20:
+            raise forms.ValidationError(
+                "توضیحات پروژه باید حداقل ۲۰ کاراکتر باشد."
+            )
+        return description
+    def clean_attachment(self):
+        attachment = self.cleaned_data.get("attachment")
+        if not attachment:
+            return attachment
+        if attachment.size > 20 * 1024 * 1024:
+            raise forms.ValidationError(
+                "حداکثر حجم فایل ۲۰ مگابایت است."
+            )
+        allowed = [
+            ".pdf",
+            ".zip",
+            ".rar",
+            ".doc",
+            ".docx",
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".webp",
+        ]
+        import os
+        ext = os.path.splitext(
+            attachment.name
+        )[1].lower()
+        if ext not in allowed:
+            raise forms.ValidationError(
+                "فرمت فایل مجاز نیست."
+            )
+        return attachment
+    def clean(self):
+        cleaned_data = super().clean()
+        service = cleaned_data.get("service")
+        description = cleaned_data.get("description")
+        if service and description:
+            if len(description) < 30 and service.price > 1000000:
+                raise forms.ValidationError(
+                    "برای این سرویس توضیحات کامل‌تری وارد کنید."
+                )
+        return cleaned_data
 # ==========================================================
 # JOB APPLICATION FORM
 # ==========================================================
-
-class JobApplicationForm(forms.ModelForm):
-
+class JobApplicationForm(BaseStyledForm):
+    phone = forms.CharField(
+        label="شماره تماس",
+        validators=[phone_validator],
+        max_length=11,
+    )
     class Meta:
-
         model = JobApplication
-
         fields = [
             "full_name",
             "email",
             "phone",
             "position",
             "skills",
-            "portfolio",
             "experience",
             "resume",
+            "portfolio",
             "message",
+        ]
+        widgets = {
+            "full_name": forms.TextInput(
+                attrs={
+                    "placeholder": "نام و نام خانوادگی",
+                }
+            ),
+            "email": forms.EmailInput(
+                attrs={
+                    "placeholder": "example@email.com",
+                }
+            ),
+            "phone": forms.TextInput(
+                attrs={
+                    "placeholder": "09123456789",
+                }
+            ),
+            "position": forms.Select(),
+            "skills": LargeTextarea(
+                attrs={
+                    "rows": 3,
+                    "placeholder": "مهارت‌های خود را بنویسید",
+                }
+            ),
+            "experience": LargeTextarea(
+                attrs={
+                    "rows": 4,
+
+                    "placeholder": "سوابق کاری",
+
+                }
+
+            ),
+
+            "portfolio": forms.URLInput(
+
+                attrs={
+
+                    "placeholder": "https://",
+
+                }
+
+            ),
+
+            "message": LargeTextarea(
+
+                attrs={
+
+                    "rows": 5,
+
+                    "placeholder": "توضیحات تکمیلی",
+
+                }
+
+            ),
+
+        }
+
+    def clean_full_name(self):
+
+        value = self.cleaned_data["full_name"].strip()
+
+        if len(value) < 3:
+
+            raise forms.ValidationError(
+
+                "نام معتبر نیست."
+
+            )
+
+        return value
+
+    def clean_skills(self):
+
+        skills = self.cleaned_data["skills"].strip()
+
+        if len(skills) < 10:
+
+            raise forms.ValidationError(
+
+                "حداقل چند مهارت وارد کنید."
+
+            )
+
+        return skills
+
+    def clean_resume(self):
+
+        resume = self.cleaned_data.get("resume")
+
+        if not resume:
+
+            raise forms.ValidationError(
+
+                "رزومه الزامی است."
+
+            )
+
+        import os
+
+        ext = os.path.splitext(
+
+            resume.name
+
+        )[1].lower()
+
+        allowed = [
+
+            ".pdf",
+
+            ".doc",
+
+            ".docx",
+
+        ]
+
+        if ext not in allowed:
+
+            raise forms.ValidationError(
+
+                "رزومه باید PDF یا Word باشد."
+
+            )
+
+        if resume.size > 10 * 1024 * 1024:
+
+            raise forms.ValidationError(
+
+                "حداکثر حجم رزومه ۱۰ مگابایت است."
+
+            )
+
+        return resume
+
+    def clean(self):
+
+        cleaned_data = super().clean()
+
+        portfolio = cleaned_data.get("portfolio")
+
+        experience = cleaned_data.get("experience")
+
+        if portfolio and not portfolio.startswith(("http://", "https://")):
+
+            raise forms.ValidationError(
+
+                "آدرس نمونه‌کار معتبر نیست."
+
+            )
+
+        if experience and len(experience.strip()) < 20:
+
+            raise forms.ValidationError(
+
+                "سوابق کاری را کامل‌تر بنویسید."
+
+            )
+
+        return cleaned_data
+
+# ==========================================================
+# TICKET FORM
+# ==========================================================
+
+class TicketForm(BaseStyledForm):
+
+    class Meta:
+
+        model = Ticket
+
+        fields = [
+
+            "department",
+
+            "priority",
+
+            "subject",
+
+            "message",
+
+            "attachment",
+
         ]
 
         widgets = {
 
-            "full_name": forms.TextInput(
+            "department": forms.Select(),
+
+            "priority": forms.Select(),
+
+            "subject": forms.TextInput(
+
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "نام و نام خانوادگی",
+
+                    "placeholder": "موضوع تیکت",
+
                 }
+
             ),
 
-            "email": forms.EmailInput(
+            "message": LargeTextarea(
+
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "example@email.com",
-                    "dir": "ltr",
+
+                    "placeholder": "مشکل خود را کامل توضیح دهید",
+
                 }
+
             ),
 
-            "phone": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "شماره تماس",
-                    "dir": "ltr",
-                }
-            ),
-
-            "position": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "مثلاً Frontend Developer",
-                }
-            ),
-
-            "skills": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 4,
-                    "placeholder": "مهارت‌های خود را بنویسید...",
-                }
-            ),
-
-            "portfolio": forms.URLInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "https://example.com",
-                    "dir": "ltr",
-                }
-            ),
-
-            "experience": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 5,
-                    "placeholder": "تجربه کاری...",
-                }
-            ),
-
-            "resume": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "message": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 5,
-                    "placeholder": "توضیحات بیشتر...",
-                }
-            ),
         }
 
+    def clean_subject(self):
 
-    def __init__(self, *args, **kwargs):
+        subject = self.cleaned_data["subject"].strip()
 
-        super().__init__(*args, **kwargs)
+        if len(subject) < 5:
 
-        self.fields["phone"].required = False
+            raise forms.ValidationError(
 
-        self.fields["skills"].required = False
+                "موضوع خیلی کوتاه است."
 
-        self.fields["portfolio"].required = False
+            )
 
-        self.fields["experience"].required = False
+        return subject
 
-        self.fields["resume"].required = False
+    def clean_message(self):
 
-        self.fields["message"].required = False
+        message = self.cleaned_data["message"].strip()
 
+        if len(message) < 20:
+
+            raise forms.ValidationError(
+
+                "متن تیکت باید حداقل ۲۰ کاراکتر باشد."
+
+            )
+
+        return message
+
+    def clean_attachment(self):
+
+        attachment = self.cleaned_data.get("attachment")
+
+        if not attachment:
+
+            return attachment
+
+        import os
+
+        ext = os.path.splitext(
+
+            attachment.name
+
+        )[1].lower()
+
+        allowed = [
+
+            ".pdf",
+
+            ".zip",
+
+            ".rar",
+
+            ".png",
+
+            ".jpg",
+
+            ".jpeg",
+
+            ".webp",
+
+            ".txt",
+
+            ".log",
+
+        ]
+
+        if ext not in allowed:
+
+            raise forms.ValidationError(
+
+                "فرمت فایل مجاز نیست."
+
+            )
+
+        if attachment.size > 15 * 1024 * 1024:
+
+            raise forms.ValidationError(
+
+                "حداکثر حجم فایل ۱۵ مگابایت است."
+
+            )
+
+        return attachment
+
+    def clean(self):
+
+        cleaned_data = super().clean()
+
+        priority = cleaned_data.get("priority")
+
+        message = cleaned_data.get("message")
+
+        if (
+
+            priority == "high"
+
+            and len(message.strip()) < 50
+
+        ):
+
+            raise forms.ValidationError(
+
+                "برای تیکت با اولویت بالا، توضیح کامل‌تری بنویسید."
+
+            )
+
+        return cleaned_data
 
 # ==========================================================
 # REVIEW FORM
 # ==========================================================
 
-class ReviewForm(forms.ModelForm):
+class ReviewForm(BaseStyledForm):
 
     class Meta:
 
         model = Review
 
         fields = [
-            "name",
-            "title",
-            "comment",
-            "company",
-            "avatar",
+
             "rating",
+
+            "title",
+
+            "comment",
+
         ]
 
         widgets = {
 
-            "name": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "نام شما",
-                }
-            ),
+            "rating": forms.Select(),
 
             "title": forms.TextInput(
+
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
+
                     "placeholder": "عنوان نظر",
+
                 }
+
             ),
 
-            "comment": forms.Textarea(
+            "comment": LargeTextarea(
+
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
+
                     "rows": 5,
-                    "placeholder": "نظر شما درباره خدمات Nexora Web...",
+
+                    "placeholder": "نظر خود را بنویسید",
+
                 }
+
             ),
 
-            "company": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "نام شرکت",
-                }
-            ),
-
-            "avatar": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "rating": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
         }
 
+    def clean_title(self):
 
-    def __init__(self, *args, **kwargs):
+        title = self.cleaned_data["title"].strip()
 
-        super().__init__(*args, **kwargs)
+        if len(title) < 3:
 
-        self.fields["title"].required = False
+            raise forms.ValidationError(
 
-        self.fields["company"].required = False
+                "عنوان خیلی کوتاه است."
 
-        self.fields["avatar"].required = False
+            )
 
+        return title
+
+    def clean_comment(self):
+
+        comment = self.cleaned_data["comment"].strip()
+
+        if len(comment) < 10:
+
+            raise forms.ValidationError(
+
+                "نظر باید حداقل ۱۰ کاراکتر باشد."
+
+            )
+
+        return comment
 
 # ==========================================================
-# PROJECT FORM
+# PROJECT TIMELINE FORM
 # ==========================================================
 
-class ProjectForm(forms.ModelForm):
+class TimelineForm(BaseStyledForm):
 
     class Meta:
 
-        model = Project
+        model = Timeline
 
         fields = [
+
             "title",
-            "slug",
+
             "description",
-            "client_name",
-            "status",
+
             "start_date",
+
             "end_date",
-            "image",
+
         ]
 
         widgets = {
 
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "title": forms.TextInput(),
 
-            "slug": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "dir": "ltr",
-                }
-            ),
+            "description": LargeTextarea(),
 
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 7,
-                }
-            ),
+            "start_date": DateInput(),
 
-            "client_name": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "end_date": DateInput(),
 
-            "status": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "start_date": forms.DateInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "type": "date",
-                }
-            ),
-
-            "end_date": forms.DateInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "type": "date",
-                }
-            ),
-
-            "image": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
         }
 
+    def clean(self):
+
+        cleaned_data = super().clean()
+
+        start = cleaned_data.get("start_date")
+
+        end = cleaned_data.get("end_date")
+
+        if start and end and end < start:
+
+            raise forms.ValidationError(
+
+                "تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد."
+
+            )
+
+        return cleaned_data
 
 # ==========================================================
 # PROJECT TASK FORM
 # ==========================================================
 
-class ProjectTaskForm(forms.ModelForm):
+class ProjectTaskForm(BaseStyledForm):
 
     class Meta:
 
         model = ProjectTask
 
         fields = [
+
             "title",
+
             "description",
-            "assigned_to",
+
             "deadline",
+
             "status",
+
+            "assigned_to",
+
         ]
 
         widgets = {
 
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "title": forms.TextInput(),
 
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 5,
-                }
-            ),
+            "description": LargeTextarea(),
 
-            "assigned_to": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "deadline": DateInput(),
 
-            "deadline": forms.DateInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "type": "date",
-                }
-            ),
+            "status": forms.Select(),
 
-            "status": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "assigned_to": forms.Select(),
+
         }
 
+    def clean_deadline(self):
+
+        deadline = self.cleaned_data.get("deadline")
+
+        if deadline and deadline < timezone.now().date():
+
+            raise forms.ValidationError(
+
+                "ددلاین نمی‌تواند در گذشته باشد."
+
+            )
+
+        return deadline
 
 # ==========================================================
-# VERSION HISTORY FORM
+# PROJECT PROGRESS FORM
 # ==========================================================
 
-class VersionHistoryForm(forms.ModelForm):
+class ProjectProgressForm(BaseStyledForm):
+
+    class Meta:
+
+        model = ProjectProgress
+
+        fields = [
+
+            "project",
+
+            "percentage",
+
+            "note",
+
+        ]
+
+        widgets = {
+
+            "project": forms.Select(),
+
+            "percentage": forms.NumberInput(
+
+                attrs={
+
+                    "min": 0,
+
+                    "max": 100,
+
+                }
+
+            ),
+
+            "note": LargeTextarea(
+
+                attrs={
+
+                    "rows": 4,
+
+                }
+
+            ),
+
+        }
+
+    def clean_percentage(self):
+
+        value = self.cleaned_data["percentage"]
+
+        if value < 0 or value > 100:
+
+            raise forms.ValidationError(
+
+                "درصد باید بین ۰ تا ۱۰۰ باشد."
+
+            )
+
+        return value
+
+# ==========================================================
+# PROJECT VERSION FORM
+# ==========================================================
+
+class VersionHistoryForm(BaseStyledForm):
 
     class Meta:
 
@@ -834,397 +841,684 @@ class VersionHistoryForm(forms.ModelForm):
 
             "project": forms.Select(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
+                    "class": "form-control",
                 }
             ),
 
             "version": forms.TextInput(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "1.0.0",
-                    "dir": "ltr",
+                    "class": "form-control",
+                    "placeholder": "مثلا v1.0.0",
                 }
             ),
 
-            "changes": forms.Textarea(
+            "changes": LargeTextarea(
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 6,
+                    "class": "form-control",
+                    "placeholder": "تغییرات این نسخه را کامل توضیح دهید",
                 }
             ),
         }
 
 
+    def clean_version(self):
+
+        version = self.cleaned_data.get("version")
+
+        if not version:
+            raise forms.ValidationError(
+                "شماره نسخه الزامی است."
+            )
+
+        version = version.strip()
+
+        if len(version) < 2:
+            raise forms.ValidationError(
+                "شماره نسخه معتبر نیست."
+            )
+
+        return version
+
+
+    def clean_changes(self):
+
+        changes = self.cleaned_data.get("changes")
+
+        if not changes:
+            raise forms.ValidationError(
+                "توضیحات تغییرات الزامی است."
+            )
+
+        changes = changes.strip()
+
+        if len(changes) < 10:
+            raise forms.ValidationError(
+                "توضیحات تغییرات باید حداقل ۱۰ کاراکتر باشد."
+            )
+
+        return changes
+
+
+    def clean(self):
+
+        cleaned_data = super().clean()
+
+        project = cleaned_data.get("project")
+        version = cleaned_data.get("version")
+
+        if project and version:
+
+            exists = VersionHistory.objects.filter(
+                project=project,
+                version=version
+            ).exists()
+
+            if exists:
+
+                raise forms.ValidationError(
+                    "این نسخه قبلا برای این پروژه ثبت شده است."
+                )
+
+        return cleaned_data
+
 # ==========================================================
-# CONTRACT FORM
+# NOTIFICATION FORM
 # ==========================================================
 
-class ContractForm(forms.ModelForm):
+class NotificationForm(BaseStyledForm):
 
     class Meta:
 
-        model = Contract
+        model = Notification
 
         fields = [
-            "project",
+
+            "user",
+
             "title",
-            "client_name",
-            "description",
-            "amount",
-            "status",
-            "start_date",
-            "end_date",
+
+            "message",
+
+            "related_url",
+
+            "notification_type",
+
         ]
 
         widgets = {
 
-            "project": forms.Select(
+            "user": forms.Select(),
+
+            "title": forms.TextInput(),
+
+            "message": LargeTextarea(
+
                 attrs={
-                    "class": FORM_CONTROL_CLASS,
+
+                    "rows": 4,
+
                 }
+
             ),
 
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "link": forms.URLInput(),
 
-            "client_name": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 6,
-                }
-            ),
-
-            "amount": forms.NumberInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "min": 0,
-                }
-            ),
-
-            "status": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "start_date": forms.DateInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "type": "date",
-                }
-            ),
-
-            "end_date": forms.DateInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "type": "date",
-                }
-            ),
         }
 
+    def clean_message(self):
+
+        message = self.cleaned_data["message"].strip()
+
+        if len(message) < 5:
+
+            raise forms.ValidationError(
+
+                "متن اعلان خیلی کوتاه است."
+
+            )
+
+        return message
+
+    def clean_link(self):
+
+        link = self.cleaned_data.get("link")
+
+        if not link:
+
+            return link
+
+        return link.strip()
+
+# ==========================================================
+# PAYMENT FORM
+# ==========================================================
+
+class PaymentForm(BaseStyledForm):
+
+    class Meta:
+
+        model = Payment
+
+        fields = [
+
+            "order",
+
+            "amount",
+
+            "gateway",
+
+            "status",
+
+            "transaction_id",
+
+        ]
+
+        widgets = {
+
+            "order": forms.Select(),
+
+            "amount": forms.NumberInput(
+
+                attrs={
+
+                    "min": 0,
+
+                }
+
+            ),
+
+            "gateway": forms.TextInput(),
+
+            "status": forms.Select(),
+
+            "transaction_id": forms.TextInput(),
+
+        }
+
+    def clean_amount(self):
+
+        amount = self.cleaned_data["amount"]
+
+        if amount <= 0:
+
+            raise forms.ValidationError(
+
+                "مبلغ پرداخت باید بیشتر از صفر باشد."
+
+            )
+
+        return amount
+
+    def clean_transaction_id(self):
+
+        value = self.cleaned_data["transaction_id"].strip()
+
+        if len(value) < 5:
+
+            raise forms.ValidationError(
+
+                "شناسه تراکنش معتبر نیست."
+
+            )
+
+        return value
+
+# ==========================================================
+# INVOICE FORM
+# ==========================================================
+
+class InvoiceForm(BaseStyledForm):
+
+    class Meta:
+
+        model = Invoice
+
+        fields = [
+
+            "order",
+
+            "amount",
+
+            "status",
+
+            "pdf",
+
+        ]
+
+        widgets = {
+
+            "order": forms.Select(),
+
+            "invoice_number": forms.TextInput(),
+
+            "amount": forms.NumberInput(),
+
+            "status": forms.Select(),
+
+        }
+
+    def clean_invoice_number(self):
+
+        number = self.cleaned_data["invoice_number"].strip()
+
+        if len(number) < 3:
+
+            raise forms.ValidationError(
+
+                "شماره فاکتور معتبر نیست."
+
+            )
+
+        return number
+
+    def clean_amount(self):
+
+        amount = self.cleaned_data["amount"]
+
+        if amount <= 0:
+
+            raise forms.ValidationError(
+
+                "مبلغ فاکتور نامعتبر است."
+
+            )
+
+        return amount
 
 # ==========================================================
 # REPORT FORM
 # ==========================================================
 
-class ReportForm(forms.ModelForm):
+class ReportForm(BaseStyledForm):
 
     class Meta:
 
         model = Report
 
         fields = [
+
             "title",
+
             "description",
-            "report_type",
-            "project",
+
             "file",
+
         ]
 
         widgets = {
 
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "title": forms.TextInput(),
 
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 6,
-                }
-            ),
+            "description": LargeTextarea(),
 
-            "report_type": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "project": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
-
-            "file": forms.ClearableFileInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
         }
 
+    def clean_title(self):
 
-    def __init__(self, *args, **kwargs):
+        title = self.cleaned_data["title"].strip()
 
-        super().__init__(*args, **kwargs)
+        if len(title) < 3:
 
-        self.fields["project"].required = False
+            raise forms.ValidationError(
 
-        self.fields["file"].required = False
+                "عنوان گزارش کوتاه است."
 
+            )
+
+        return title
+
+    def clean_description(self):
+
+        description = self.cleaned_data["description"].strip()
+
+        if len(description) < 10:
+
+            raise forms.ValidationError(
+
+                "توضیحات گزارش کامل نیست."
+
+            )
+
+        return description
 
 # ==========================================================
-# PROJECT PROGRESS FORM
+# COMPANY SETTINGS FORM
 # ==========================================================
 
-class ProjectProgressForm(forms.ModelForm):
+class CompanySettingForm(BaseStyledForm):
 
     class Meta:
 
-        model = ProjectProgress
+        model = CompanySetting
 
         fields = [
-            "project",
-            "title",
-            "description",
-            "progress",
-            "percentage",
-            "note",
+
+            "company_name",
+
+            "email",
+
+            "phone",
+
+            "address",
+
+            "logo",
+
+            "favicon",
+
+            "about",
+
         ]
 
         widgets = {
 
-            "project": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "company_name": forms.TextInput(),
 
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "email": forms.EmailInput(),
 
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 4,
-                }
-            ),
+            "phone": forms.TextInput(),
 
-            "progress": forms.NumberInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "min": 0,
-                    "max": 100,
-                }
-            ),
+            "address": LargeTextarea(),
 
-            "percentage": forms.NumberInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "min": 0,
-                    "max": 100,
-                }
-            ),
+            "about": LargeTextarea(),
 
-            "note": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 4,
-                }
-            ),
         }
 
+    def clean_company_name(self):
 
-    def clean_progress(self):
+        value = self.cleaned_data["company_name"].strip()
 
-        progress = self.cleaned_data.get("progress")
+        if len(value) < 2:
 
-        if progress is not None and progress > 100:
+            raise forms.ValidationError(
 
-            raise ValidationError(
-                "درصد پیشرفت نمی‌تواند بیشتر از ۱۰۰ باشد."
+                "نام شرکت معتبر نیست."
+
             )
 
-        return progress
+        return value
 
+    def clean_phone(self):
 
-    def clean_percentage(self):
+        phone = self.cleaned_data["phone"]
 
-        percentage = self.cleaned_data.get("percentage")
+        phone = re.sub(r"\D", "", phone)
 
-        if percentage is not None and percentage > 100:
+        if len(phone) < 10:
 
-            raise ValidationError(
-                "درصد پیشرفت نمی‌تواند بیشتر از ۱۰۰ باشد."
+            raise forms.ValidationError(
+
+                "شماره تماس معتبر نیست."
+
             )
 
-        return percentage
-
-
+        return phone
+    
 # ==========================================================
-# TIMELINE FORM
+# NOTIFICATION FORM
 # ==========================================================
 
-class TimelineForm(forms.ModelForm):
+class NotificationForm(BaseStyledForm):
 
     class Meta:
 
-        model = Timeline
+        model = Notification
 
         fields = [
+
+            "user",
+
             "title",
-            "description",
+
+            "message",
+
+            "is_read",
+
+        ]
+
+        widgets = {
+
+            "user": forms.Select(),
+
+            "title": forms.TextInput(),
+
+            "message": LargeTextarea(),
+
+        }
+
+    def clean_title(self):
+
+        value = self.cleaned_data["title"].strip()
+
+        if len(value) < 3:
+
+            raise forms.ValidationError(
+
+                "عنوان اعلان کوتاه است."
+
+            )
+
+        return value
+
+    def clean_message(self):
+
+        value = self.cleaned_data["message"].strip()
+
+        if len(value) < 5:
+
+            raise forms.ValidationError(
+
+                "متن اعلان خالی است."
+
+            )
+
+        return value
+
+# ==========================================================
+# SUPPORT TICKET FORM
+# ==========================================================
+
+class SupportTicketForm(BaseStyledForm):
+
+    class Meta:
+
+        model = SupportTicket
+
+        fields = [
+
+            "subject",
+
+            "message",
+
             "status",
-            "event_date",
+
+            "priority",
+
         ]
 
         widgets = {
 
-            "title": forms.TextInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "placeholder": "عنوان رویداد",
-                }
-            ),
+            "subject": forms.TextInput(),
 
-            "description": forms.Textarea(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "rows": 5,
-                }
-            ),
+            "message": LargeTextarea(),
 
-            "status": forms.Select(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                }
-            ),
+            "status": forms.Select(),
 
-            "event_date": forms.DateTimeInput(
-                attrs={
-                    "class": FORM_CONTROL_CLASS,
-                    "type": "datetime-local",
-                }
-            ),
+            "priority": forms.Select(),
+
         }
 
+    def clean_subject(self):
+
+        value = self.cleaned_data["subject"].strip()
+
+        if len(value) < 5:
+
+            raise forms.ValidationError(
+
+                "موضوع تیکت کوتاه است."
+
+            )
+
+        return value
+
+    def clean_message(self):
+
+        value = self.cleaned_data["message"].strip()
+
+        if len(value) < 10:
+
+            raise forms.ValidationError(
+
+                "متن تیکت کامل نیست."
+
+            )
+
+        return value
 
 # ==========================================================
-# FILE VALIDATION HELPERS
+# SEARCH FORM
 # ==========================================================
 
-def validate_uploaded_file_size(file):
+class SearchForm(forms.Form):
 
-    max_size = 20 * 1024 * 1024
+    query = forms.CharField(
 
-    if file and file.size > max_size:
+        max_length=150,
 
-        raise ValidationError(
-            "حجم فایل نمی‌تواند بیشتر از 20 مگابایت باشد."
+        required=False,
+
+        widget=forms.TextInput(
+
+            attrs={
+
+                "placeholder": "جستجو...",
+
+            }
+
+        ),
+
+    )
+
+    def clean_query(self):
+
+        query = self.cleaned_data["query"].strip()
+
+        if len(query) > 150:
+
+            raise forms.ValidationError(
+
+                "عبارت جستجو بیش از حد طولانی است."
+
+            )
+
+        return query
+
+# ==========================================================
+# NEWSLETTER FORM
+# ==========================================================
+
+class NewsletterForm(forms.Form):
+
+    email = forms.EmailField()
+
+    def clean_email(self):
+
+        email = self.cleaned_data["email"].lower()
+
+        return email
+
+# ==========================================================
+# FILE VALIDATORS
+# ==========================================================
+
+def validate_pdf(file):
+
+    if not file.name.lower().endswith(".pdf"):
+
+        raise forms.ValidationError(
+
+            "فقط فایل PDF مجاز است."
+
         )
 
+    return file
+
+def validate_image(file):
+
+    allowed = [
+
+        ".jpg",
+
+        ".jpeg",
+
+        ".png",
+
+        ".webp",
+
+    ]
+
+    if not any(
+
+        file.name.lower().endswith(ext)
+
+        for ext in allowed
+
+    ):
+
+        raise forms.ValidationError(
+
+            "فرمت تصویر مجاز نیست."
+
+        )
+
+    return file
 
 # ==========================================================
-# EXTRA FILE VALIDATION
+# EXPORTS
 # ==========================================================
 
-class SecureFileMixin:
+__all__ = [
 
-    def clean(self):
+    "ServiceForm",
 
-        cleaned_data = super().clean()
+    "PortfolioForm",
 
-        file_fields = [
-            "attachment",
-            "file",
-            "resume",
-        ]
+    "OrderForm",
 
-        for field_name in file_fields:
+    "CategoryForm",
 
-            uploaded_file = cleaned_data.get(field_name)
+    "BlogCategoryForm",
 
-            if uploaded_file:
+    "BlogPostForm",
 
-                validate_uploaded_file_size(
-                    uploaded_file
-                )
+    "CommentForm",
 
-        return cleaned_data
+    "TagForm",
 
+    "EmployeeForm",
 
-# ==========================================================
-# SECURE FORMS
-# ==========================================================
+    "DepartmentForm",
 
-class SecureOrderForm(
-    SecureFileMixin,
-    OrderForm
-):
-    pass
+    "TimelineForm",
 
+    "FAQForm",
 
-class SecureTicketForm(
-    SecureFileMixin,
-    TicketForm
-):
-    pass
+    "PaymentForm",
 
+    "InvoiceForm",
 
-class SecureSupportTicketForm(
-    SecureFileMixin,
-    SupportTicketForm
-):
-    pass
+    "ReportForm",
 
+    "NotificationForm",
 
-class SecureJobApplicationForm(
-    SecureFileMixin,
-    JobApplicationForm
-):
-    pass
+    "SupportTicketForm",
 
+    "CompanySettingForm",
 
-class SecureOrderFileForm(
-    SecureFileMixin,
-    OrderFileForm
-):
-    pass
+    "SearchForm",
 
+    "ContactForm",
 
-class SecureTicketAttachmentForm(
-    SecureFileMixin,
-    TicketAttachmentForm
-):
-    pass
+    "NewsletterForm",
 
-
-class SecureReportForm(
-    SecureFileMixin,
-    ReportForm
-):
-    pass
+]
