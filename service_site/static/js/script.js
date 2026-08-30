@@ -1,18 +1,30 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener("DOMContentLoaded", function () {
+    // ===========================
     // Smooth Scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            if (this.getAttribute('href') !== '#') {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+    // ===========================
+    document
+        .querySelectorAll('a[href^="#"]')
+        .forEach(function (anchor) {
+            anchor.addEventListener("click", function (e) {
+                const targetId = this.getAttribute("href");
+                if (!targetId || targetId === "#") {
+                    return;
+                }
+                const target = document.querySelector(targetId);
                 if (target) {
+                    e.preventDefault();
                     target.scrollIntoView({
-                        behavior: 'smooth'
+                        behavior: "smooth",
+                        block: "start"
                     });
                 }
-            }
+            });
         });
-    });
-
-    console.log('%cDonsions Grand - Loaded Successfully', 'color: #ff0000; font-size: 14px;');
+    // ===========================
+    // Nexora Web
+    // ===========================
+    console.log(
+        "%cNexora Web - Loaded Successfully",
+        "color: #00ff88; font-size: 14px;"
+    );
 });
